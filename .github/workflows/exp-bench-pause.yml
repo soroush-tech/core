@@ -1,0 +1,83 @@
+# ci:validates nothing
+# Throwaway experiment on branch exp/bench-pause - never merged. An A/A test of
+# soroush-bench's measurement: `local` and `previous` are byte-identical
+# modules, so the true speed ratio is 100%. Does a pause between cases, or
+# flipping the case order each round, make the ratio steadier on a GitHub
+# runner than today's fixed order? Each runner cycles through every mode, so
+# machine drift spreads evenly; the summary job aggregates all runners.
+name: Exp · bench pause
+
+on:
+  push:
+    branches: [exp/bench-pause]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The bench sandbox image's base, pinned by the same digest as packages/bench/Dockerfile.
+  IMAGE: node:24.22.3-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+
+jobs:
+  run:
+    name: run (runner ${{ matrix.runner }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: exp/bench-pause
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      # The exact mitata version the bench harness bundles.
+      - name: Install mitata
+        run: npm install --no-save --no-package-lock --ignore-scripts mitata@1.0.34
+
+      - name: Pull the sandbox image
+        run: docker pull --quiet "$IMAGE"
+
+      # The sandbox's limits: one pinned CPU, 512 MB, no swap, --expose-gc.
+      - name: Run every mode, 3 times
+        run: |
+          for rep in 1 2 3; do
+            for mode in "seq 0" "pause 0" "pause 500" "interleave 0" "interleave-pause 500"; do
+              docker run --rm --cpuset-cpus 0 --cpus 1 --memory 512m --memory-swap 512m \
+                -e NODE_OPTIONS=--expose-gc -v "$PWD:/exp:ro" -w /exp "$IMAGE" \
+                node exp.mjs $mode | tee -a "results-${{ matrix.runner }}.jsonl"
+            done
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.runner }}
+          path: exp/bench-pause/results-${{ matrix.runner }}.jsonl
+
+  summary:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: results
+          merge-multiple: true
+
+      # Printed to the job summary, and as an annotation (readable through the API).
+      - name: Summarize
+        run: |
+          cat results/*.jsonl > all.jsonl
+          node exp/bench-pause/summary.mjs all.jsonl > summary.txt
+          { echo '```'; cat summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=bench pause summary::$(sed ':a;N;$!ba;s/\n/%0A/g' summary.txt)"
+          echo "::notice title=bench pause raw::$(sed ':a;N;$!ba;s/\n/%0A/g' all.jsonl)"
