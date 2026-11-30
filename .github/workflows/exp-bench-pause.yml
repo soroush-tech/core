@@ -1,10 +1,10 @@
 # ci:validates nothing
-# Throwaway experiment on branch exp/bench-pause - never merged. An A/A test of
-# soroush-bench's measurement: `local` and `previous` are byte-identical
-# modules, so the true speed ratio is 100%. Does a pause between cases, or
-# flipping the case order each round, make the ratio steadier on a GitHub
-# runner than today's fixed order? Each runner cycles through every mode, so
-# machine drift spreads evenly; the summary job aggregates all runners.
+# Throwaway experiment on branch exp/bench-pause - never merged. An A/A test on
+# styled-system's real bench files: `previous` is a copy of the same build as
+# `local`, so the true speed ratio is 100%. Through bench 2.4.0's real harness
+# and sandbox image, does a new container per round (each round its own
+# process, so its own JIT outcome) steady the ratio, against today's 3 rounds
+# in one process? (The earlier pause/interleave run found no order effect.)
 name: Exp · bench pause
 
 on:
@@ -16,14 +16,14 @@ permissions:
   contents: read
 
 env:
-  # The bench sandbox image's base, pinned by the same digest as packages/bench/Dockerfile.
-  IMAGE: node:24.22.3-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+  BENCH: 2.4.0
+  FILES: core-media-cjs grid-esm css-cjs
 
 jobs:
-  run:
-    name: run (runner ${{ matrix.runner }})
+  real:
+    name: real (runner ${{ matrix.runner }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -32,54 +32,92 @@ jobs:
       run:
         # An explicit bash adds pipefail, so a failed run is not hidden by `| tee`.
         shell: bash
-        working-directory: exp/bench-pause
     steps:
+      # Side by side, so styled-system's pnpm does not find core's workspace above it.
       - uses: actions/checkout@v5
+        with:
+          path: core
+          persist-credentials: false
 
-      # The exact mitata version the bench harness bundles. The runner's own npm
-      # fetches it; the benchmarks themselves run in the pinned image's Node.
-      # (No setup-node: the root packageManager makes it look for pnpm.) --prefix:
-      # with no package.json here, npm would install into the repo root's
-      # node_modules, which the container does not mount.
-      - name: Install mitata
-        run: npm install --no-save --no-package-lock --ignore-scripts --prefix "$PWD" mitata@1.0.34
+      - uses: actions/checkout@v5
+        with:
+          repository: soroush-tech/styled-system
+          path: styled-system
+          persist-credentials: false
 
-      - name: Pull the sandbox image
-        run: docker pull --quiet "$IMAGE"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
 
-      # The sandbox's limits: one pinned CPU, 512 MB, no swap, --expose-gc.
-      - name: Run every mode, 3 times
+      # previous = a copy of local's build: the same code as a separate module.
+      - name: Build styled-system, copy it as the baseline
+        working-directory: styled-system
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
+          CI: true
         run: |
+          corepack enable
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm build
+          mkdir -p .bench-baseline
+          cp -r dist .bench-baseline/dist
+
+      # The published bench: its sandbox Dockerfile and its bundled harness.
+      - name: Fetch bench ${{ env.BENCH }}, build its sandbox image
+        run: |
+          npm pack --silent --pack-destination "$RUNNER_TEMP" "@soroush.tech/bench@$BENCH"
+          tar -xzf "$RUNNER_TEMP/soroush.tech-bench-$BENCH.tgz" -C "$RUNNER_TEMP"
+          docker build --quiet -t soroush-bench:exp "$RUNNER_TEMP/package"
+
+      # bench's own docker run (src/docker.ts), with an extra writable /out for
+      # the JSON results. The sandbox runs as uid 1000: /out is world-writable.
+      - name: Run every file and mode, 3 times
+        run: |
+          cpu=$(lscpu | sed -n 's/^Model name: *//p')
+          echo "cpu: $cpu"
+          out="$RUNNER_TEMP/out"
+          sandbox() {
+            docker run --rm --cpuset-cpus 0 --cpus 1 --memory 512m --memory-swap 512m \
+              --tmpfs /bench -v "$PWD/styled-system:/repo:ro" -v "$RUNNER_TEMP/package:/app:ro" \
+              -v "$out:/out" -w /repo soroush-bench:exp \
+              tsx /app/dist/harness.mjs "/repo/bench/$1.bench.ts" \
+              --baseline-case previous --rounds "$2" --json-file "/out/$3.json" > /dev/null
+          }
           for rep in 1 2 3; do
-            for mode in "seq 0" "pause 0" "pause 500" "interleave 0" "interleave-pause 500"; do
-              docker run --rm --cpuset-cpus 0 --cpus 1 --memory 512m --memory-swap 512m \
-                -e NODE_OPTIONS=--expose-gc -v "$PWD:/exp:ro" -w /exp "$IMAGE" \
-                node exp.mjs $mode | tee -a "results-${{ matrix.runner }}.jsonl"
+            for file in $FILES; do
+              rm -rf "$out" && mkdir -p "$out" && chmod 777 "$out"
+              sandbox "$file" 3 today
+              sandbox "$file" 5 inproc5
+              for r in 1 2 3 4 5; do sandbox "$file" 1 "fresh-$r"; done
+              node core/exp/bench-pause/real-ratios.mjs "$out" "$file" "$cpu" | tee -a "real-${{ matrix.runner }}.jsonl"
             done
           done
 
       - uses: actions/upload-artifact@v7
         with:
-          name: results-${{ matrix.runner }}
-          path: exp/bench-pause/results-${{ matrix.runner }}.jsonl
+          name: real-${{ matrix.runner }}
+          path: real-${{ matrix.runner }}.jsonl
 
   summary:
-    needs: run
+    needs: real
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/download-artifact@v8
         with:
           path: results
           merge-multiple: true
 
-      # Printed to the job summary, and as an annotation (readable through the API).
+      # Printed to the job summary, and as annotations (readable through the API).
       - name: Summarize
         run: |
           cat results/*.jsonl > all.jsonl
-          node exp/bench-pause/summary.mjs all.jsonl > summary.txt
+          node exp/bench-pause/real-summary.mjs all.jsonl > summary.txt
           { echo '```'; cat summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          echo "::notice title=bench pause summary::$(sed ':a;N;$!ba;s/\n/%0A/g' summary.txt)"
-          echo "::notice title=bench pause raw::$(sed ':a;N;$!ba;s/\n/%0A/g' all.jsonl)"
+          echo "::notice title=bench real summary::$(sed ':a;N;$!ba;s/\n/%0A/g' summary.txt)"
+          echo "::notice title=bench real raw::$(sed ':a;N;$!ba;s/\n/%0A/g' all.jsonl)"
