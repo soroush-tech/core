@@ -30,15 +30,19 @@ jobs:
         runner: [1, 2, 3, 4]
     defaults:
       run:
+        # An explicit bash adds pipefail, so a failed run is not hidden by `| tee`.
+        shell: bash
         working-directory: exp/bench-pause
     steps:
       - uses: actions/checkout@v5
 
       # The exact mitata version the bench harness bundles. The runner's own npm
       # fetches it; the benchmarks themselves run in the pinned image's Node.
-      # (No setup-node: the root packageManager makes it look for pnpm.)
+      # (No setup-node: the root packageManager makes it look for pnpm.) --prefix:
+      # with no package.json here, npm would install into the repo root's
+      # node_modules, which the container does not mount.
       - name: Install mitata
-        run: npm install --no-save --no-package-lock --ignore-scripts mitata@1.0.34
+        run: npm install --no-save --no-package-lock --ignore-scripts --prefix "$PWD" mitata@1.0.34
 
       - name: Pull the sandbox image
         run: docker pull --quiet "$IMAGE"
