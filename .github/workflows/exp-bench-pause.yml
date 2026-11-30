@@ -34,11 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-
-      # The exact mitata version the bench harness bundles.
+      # The exact mitata version the bench harness bundles. The runner's own npm
+      # fetches it; the benchmarks themselves run in the pinned image's Node.
+      # (No setup-node: the root packageManager makes it look for pnpm.)
       - name: Install mitata
         run: npm install --no-save --no-package-lock --ignore-scripts mitata@1.0.34
 
