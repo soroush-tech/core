@@ -3,10 +3,16 @@
 // CPU models and how far the same file's absolute time differs between them.
 import { readFileSync } from 'node:fs'
 
-const rows = readFileSync(process.argv[2], 'utf8')
+const all = readFileSync(process.argv[2], 'utf8')
   .trim()
   .split('\n')
+  .filter(Boolean)
   .map((l) => JSON.parse(l))
+// A crashed sandbox is recorded as { file, cpu, failed: <mode>, exit }.
+for (const f of all.filter((r) => r.failed)) {
+  console.log(`FAILED ${f.file} ${f.failed} exit ${f.exit} on ${f.cpu}`)
+}
+const rows = all.filter((r) => !r.failed)
 const fmt = (xs) => {
   const mean = xs.reduce((a, b) => a + b, 0) / xs.length
   const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / xs.length)

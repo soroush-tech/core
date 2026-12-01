@@ -72,27 +72,42 @@ jobs:
 
       # bench's own docker run (src/docker.ts), with an extra writable /out for
       # the JSON results. The sandbox runs as uid 1000: /out is world-writable.
+      # A crashed sandbox is a result, not the end of the runner: its file is
+      # recorded as failed, with the container's last stderr as a warning.
       - name: Run every file and mode, 3 times
         run: |
           cpu=$(lscpu | sed -n 's/^Model name: *//p')
           echo "cpu: $cpu"
           out="$RUNNER_TEMP/out"
+          results="real-${{ matrix.runner }}.jsonl"
+          touch "$results"
           sandbox() {
             docker run --rm --cpuset-cpus 0 --cpus 1 --memory 512m --memory-swap 512m \
               --tmpfs /bench -v "$PWD/styled-system:/repo:ro" -v "$RUNNER_TEMP/package:/app:ro" \
               -v "$out:/out" -w /repo soroush-bench:exp \
               tsx /app/dist/harness.mjs "/repo/bench/$1.bench.ts" \
-              --baseline-case previous --rounds "$2" --json-file "/out/$3.json" > /dev/null
+              --baseline-case previous --rounds "$2" --json-file "/out/$3.json" \
+              > /dev/null 2> "$RUNNER_TEMP/err.txt"
+          }
+          attempt() {
+            sandbox "$@" && return 0
+            code=$?
+            echo "::warning title=sandbox exit $code ($1 $3, $cpu)::$(tail -n 8 "$RUNNER_TEMP/err.txt" | sed ':a;N;$!ba;s/\n/%0A/g')"
+            echo "{\"file\":\"$1\",\"cpu\":\"$cpu\",\"failed\":\"$3\",\"exit\":$code}" >> "$results"
+            return 1
           }
           for rep in 1 2 3; do
             for file in $FILES; do
               rm -rf "$out" && mkdir -p "$out" && chmod 777 "$out"
-              sandbox "$file" 3 today
-              sandbox "$file" 5 inproc5
-              for r in 1 2 3 4 5; do sandbox "$file" 1 "fresh-$r"; done
-              node core/exp/bench-pause/real-ratios.mjs "$out" "$file" "$cpu" | tee -a "real-${{ matrix.runner }}.jsonl"
+              attempt "$file" 3 today || continue
+              attempt "$file" 5 inproc5 || continue
+              ok=1
+              for r in 1 2 3 4 5; do attempt "$file" 1 "fresh-$r" || { ok=0; break; }; done
+              [ "$ok" = 1 ] || continue
+              node core/exp/bench-pause/real-ratios.mjs "$out" "$file" "$cpu" | tee -a "$results"
             done
           done
+          echo "::notice title=runner ${{ matrix.runner }} raw::$(sed ':a;N;$!ba;s/\n/%0A/g' "$results")"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -101,6 +116,8 @@ jobs:
 
   summary:
     needs: real
+    # Whatever the runners collected, even if one of them failed.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
