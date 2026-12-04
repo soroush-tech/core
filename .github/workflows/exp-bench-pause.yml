@@ -2,9 +2,12 @@
 # Throwaway experiment on branch exp/bench-pause - never merged. An A/A test on
 # styled-system's real bench files: `previous` is a copy of the same build as
 # `local`, so the true speed ratio is 100%. Through bench 2.4.0's real harness
-# and sandbox image, does a new container per round (each round its own
-# process, so its own JIT outcome) steady the ratio, against today's 3 rounds
-# in one process? (The earlier pause/interleave run found no order effect.)
+# and sandbox image, which setup gives the most accurate ratio? V8 runs its GC
+# and compiler on background threads, which on today's one core take turns
+# with the benchmark. Against today (one container, 3 rounds, one core): st
+# (V8 --single-threaded, nothing runs beside the benchmark), 2core (the
+# threads get a second core, on another physical core than cpu 0), fresh5 (a
+# new container per round, 5 rounds) and fresh5st (fresh5 single threaded).
 name: Exp · bench pause
 
 on:
@@ -74,18 +77,24 @@ jobs:
       # the JSON results. The sandbox runs as uid 1000: /out is world-writable.
       # A crashed sandbox is a result, not the end of the runner: its file is
       # recorded as failed, with the container's last stderr as a warning.
+      # 2core pairs cpu 0 with the first cpu on another physical core, so the
+      # second core is not a hyperthread sharing cpu 0's execution units.
       - name: Run every file and mode, 3 times
         run: |
           cpu=$(lscpu | sed -n 's/^Model name: *//p')
-          echo "cpu: $cpu"
+          second=$(lscpu -p=CPU,CORE | grep -v '^#' | awk -F, 'NR==1{c=$2} $2!=c{print $1; exit}')
+          second=${second:-1}
+          echo "cpu: $cpu, 2core uses cpus 0,$second"
+          lscpu -e
           out="$RUNNER_TEMP/out"
           results="real-${{ matrix.runner }}.jsonl"
           touch "$results"
+          # sandbox <file> <rounds> <name> <cpuset> <cpus> [V8 flags]
           sandbox() {
-            docker run --rm --cpuset-cpus 0 --cpus 1 --memory 512m --memory-swap 512m \
+            docker run --rm --cpuset-cpus "$4" --cpus "$5" --memory 512m --memory-swap 512m \
               --tmpfs /bench -v "$PWD/styled-system:/repo:ro" -v "$RUNNER_TEMP/package:/app:ro" \
               -v "$out:/out" -w /repo soroush-bench:exp \
-              tsx /app/dist/harness.mjs "/repo/bench/$1.bench.ts" \
+              tsx $6 /app/dist/harness.mjs "/repo/bench/$1.bench.ts" \
               --baseline-case previous --rounds "$2" --json-file "/out/$3.json" \
               > /dev/null 2> "$RUNNER_TEMP/err.txt"
           }
@@ -99,10 +108,14 @@ jobs:
           for rep in 1 2 3; do
             for file in $FILES; do
               rm -rf "$out" && mkdir -p "$out" && chmod 777 "$out"
-              attempt "$file" 3 today || continue
-              attempt "$file" 5 inproc5 || continue
+              attempt "$file" 3 today 0 1 || continue
+              attempt "$file" 3 st 0 1 --single-threaded || continue
+              attempt "$file" 3 2core "0,$second" 2 || continue
+              # fresh5 and fresh5st take turns, so drift on the runner hits both alike.
               ok=1
-              for r in 1 2 3 4 5; do attempt "$file" 1 "fresh-$r" || { ok=0; break; }; done
+              for r in 1 2 3 4 5; do
+                attempt "$file" 1 "fresh-$r" 0 1 && attempt "$file" 1 "fresh-st-$r" 0 1 --single-threaded || { ok=0; break; }
+              done
               [ "$ok" = 1 ] || continue
               node core/exp/bench-pause/real-ratios.mjs "$out" "$file" "$cpu" | tee -a "$results"
             done

@@ -22,7 +22,7 @@ const files = [...new Set(rows.map((r) => r.file))]
 for (const file of files) {
   const rs = rows.filter((r) => r.file === file)
   console.log(`${file}  n=${rs.length}`)
-  for (const mode of ['today', 'inproc5', 'fresh3', 'fresh5']) {
+  for (const mode of ['today', 'st', '2core', 'fresh5', 'fresh5st']) {
     console.log(`  ${mode.padEnd(8)} avg ${fmt(rs.map((r) => r[mode].avg))}`)
     console.log(`  ${''.padEnd(8)} p75 ${fmt(rs.map((r) => r[mode].p75))}`)
   }

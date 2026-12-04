@@ -1,7 +1,9 @@
 // One A/A sample of a real styled-system bench file: reads the harness's JSON
 // results from <out> and prints one line with the `local` ratio per mode -
-// today (one container, 3 rounds), inproc5 (one container, 5 rounds) and
-// fresh3/fresh5 (a new container per round; median across them).
+// today (one container, 3 rounds, one core), st (the same with V8 single
+// threaded: no GC or compiler thread beside the benchmark), 2core (V8's
+// threads get a second core), fresh5 (a new container per round, 5 of them;
+// median across them) and fresh5st (fresh5 with V8 single threaded).
 // Usage: node real-ratios.mjs <out> <file> <cpu model>
 import { readFileSync } from 'node:fs'
 
@@ -18,8 +20,8 @@ const single = (name) => {
     p75: pct(pick(cases, 'previous').p75, pick(cases, 'local').p75),
   }
 }
-const fresh = (n) => {
-  const runs = Array.from({ length: n }, (_, i) => read(`fresh-${i + 1}`))
+const fresh = (prefix, n) => {
+  const runs = Array.from({ length: n }, (_, i) => read(`${prefix}${i + 1}`))
   const stat = (key, s) => med(runs.map((cases) => pick(cases, key)[s]))
   return {
     avg: pct(stat('previous', 'avg'), stat('local', 'avg')),
@@ -33,8 +35,9 @@ console.log(
     cpu,
     localNs: +pick(read('today'), 'local').avg.toFixed(1),
     today: single('today'),
-    inproc5: single('inproc5'),
-    fresh3: fresh(3),
-    fresh5: fresh(5),
+    st: single('st'),
+    '2core': single('2core'),
+    fresh5: fresh('fresh-', 5),
+    fresh5st: fresh('fresh-st-', 5),
   })
 )
