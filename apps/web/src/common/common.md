@@ -8,11 +8,11 @@ Conventions for everything in `src/common/`. These components form the app shell
 
 `src/common/` is for **shared UI components** - building blocks that are reused across multiple pages or that assemble the app shell (header, footer, layout, navigation).
 
-| Belongs in `src/common/`                               | Belongs elsewhere                                                   |
-| ------------------------------------------------------ | ------------------------------------------------------------------- |
-| Reusable UI components (`Header`, `Footer`, `NavLink`) | Page-specific UI → `src/pages/`                                     |
-| App shell components (`Layout`, `Bootstrap`, `Routes`) | Design primitives (`Flex`, `View`) → `@soroush.tech/design-system/` |
-| Feature components used across pages (`DomainCard`)    | Utility functions and data → `src/utils/`                           |
+| Belongs in `src/common/`                               | Belongs elsewhere                                      |
+| ------------------------------------------------------ | ------------------------------------------------------ |
+| Reusable UI components (`Header`, `Footer`, `NavLink`) | Page-specific UI → `src/pages/`                        |
+| App shell components (`Layout`, `Bootstrap`, `Routes`) | Design primitives (`Flex`, `View`) → `@gild-ui/react/` |
+| Feature components used across pages (`DomainCard`)    | Utility functions and data → `src/utils/`              |
 
 **`src/common/` is UI - but a component's own data and logic stay with it.** Co-locate a component's static data (`ComponentName.data.ts`), pure helpers (`utils.ts` / `const.ts`, or a flat `utils/` folder), and component-specific hooks (`hooks/useX.ts`) inside its folder. Move a helper, hook, or data set to `src/utils/` or `src/hooks/` only once it is generic - used by more than one component.
 
@@ -58,7 +58,7 @@ Always compose theme primitives. Never use raw HTML elements for layout or colou
 </div>
 ```
 
-Available primitives: `View`, `Flex`, `Grid`, `Typography`, `Link`, `Button`, `Paper`, `Image` - import from `@soroush.tech/design-system/`.
+Available primitives: `View`, `Flex`, `Grid`, `Typography`, `Link`, `Button`, `Paper`, `Image` - import from `@gild-ui/react/`.
 
 ### Custom CSS
 
@@ -72,7 +72,7 @@ Available primitives: `View`, `Flex`, `Grid`, `Typography`, `Link`, `Button`, `P
 
 Always include a comment explaining why the custom CSS is necessary:
 
-Label every `styled()` call with `{ label: 'ComponentName' }` so Emotion class names are readable in DevTools.
+Label every `styled()` call with `{ label: 'ComponentName' }` so class names are readable in DevTools.
 
 ### No hardcoded colours
 
@@ -142,7 +142,7 @@ Minimum coverage per component:
 
 ## Storybook conventions
 
-Follow the same story structure as `@soroush.tech/design-system/` components:
+Follow the same story structure as the Gild UI components:
 
 - Import option arrays from `src/test/utils/storiesOptions.ts` and shared argTypes from `src/test/utils/storiesArgs.ts` - never hardcode inline; add a token list or argType there when a story needs a new one
 - Use `controls.include` whitelist - no autodiscovery

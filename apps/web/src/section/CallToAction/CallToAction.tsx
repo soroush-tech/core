@@ -1,8 +1,13 @@
-import { styled } from '@soroush.tech/design-system'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { View } from '@soroush.tech/design-system/View'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Button } from '@soroush.tech/design-system/Button'
+import { styled } from '@gild-ui/react/styled'
+import { Flex } from '@gild-ui/react/Flex'
+import { View } from '@gild-ui/react/View'
+import { Typography } from '@gild-ui/react/Typography'
+import { Button } from '@gild-ui/react/Button'
+import { StyleSheet } from '@gild-ui/react/StyleSheet'
+
+const styles = StyleSheet.create({
+  flex: { pointerEvents: 'none' },
+})
 
 // font-size: 15vw is a viewport unit with no theme token;
 const DecorativeText = styled(Typography, { label: 'DecorativeText' })`
@@ -24,7 +29,7 @@ export function CallToAction() {
         justifyContent="center"
         aria-hidden="true"
         opacity={0.05}
-        style={{ pointerEvents: 'none' }}
+        style={styles.flex}
       >
         <DecorativeText as="span" variant="inherit" fontWeight="black" color="initial">
           ARCHITECT

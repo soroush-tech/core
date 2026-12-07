@@ -1,9 +1,16 @@
-import type { CSSProperties, ReactNode } from 'react'
-import { styled } from '@soroush.tech/design-system'
-import { Card, type CardProps } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Image } from '@soroush.tech/design-system/Image'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import type { ReactNode } from 'react'
+import { styled } from '@gild-ui/react/styled'
+import { Card, type CardProps } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Image } from '@gild-ui/react/Image'
+import { Typography } from '@gild-ui/react/Typography'
+import { StyleSheet } from '@gild-ui/react/StyleSheet'
+import type { StyleOverride } from '@gild-ui/react'
+
+const styles = StyleSheet.create({
+  typography: { whiteSpace: 'pre-line' },
+  square: { aspectRatio: '1 / 1' },
+})
 
 /** Multi-format responsive image from vite-imagetools `as=picture` imports. */
 export interface Images {
@@ -23,7 +30,8 @@ export interface DomainCardProps {
   featured?: boolean
   /** Grid columns the card takes - `span="full"` for the whole row. */
   span?: CardProps['span']
-  style?: CSSProperties
+  /** Overrides the card's CSS: an entry of `StyleSheet.create`. */
+  style?: StyleOverride
   className?: string
   /** Optional footer content rendered on the card below the tags (e.g. an action button). */
   children?: ReactNode
@@ -117,7 +125,7 @@ export function DomainCard({
             maxWidth="100%"
             flex="none"
             alignSelf={featured ? ['center', 'center', 'auto'] : undefined}
-            style={featured ? { aspectRatio: '1 / 1' } : undefined}
+            style={featured ? styles.square : undefined}
           >
             <picture>
               {Object.entries(images.sources).map(([format, srcSet]) => (
@@ -144,7 +152,7 @@ export function DomainCard({
             mb={3}
             lineHeight="tight"
             letterSpacing="tight"
-            style={{ whiteSpace: 'pre-line' }}
+            style={styles.typography}
           >
             {title}
           </Typography>

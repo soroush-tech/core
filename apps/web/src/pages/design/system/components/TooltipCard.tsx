@@ -1,8 +1,8 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Tooltip } from '@soroush.tech/design-system/Tooltip'
+import { Button } from '@gild-ui/react/Button'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Tooltip } from '@gild-ui/react/Tooltip'
 import { CardTitle } from './CardTitle'
 
 const PLACEMENTS = ['top', 'bottom', 'left', 'right'] as const

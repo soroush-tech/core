@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { styled, keyframes } from '@soroush.tech/design-system'
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Icon } from '@soroush.tech/design-system/Icon'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { alpha } from '@soroush.tech/design-system/utils'
+import { styled } from '@gild-ui/react/styled'
+import { keyframes } from '@gild-ui/react/keyframes'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Icon } from '@gild-ui/react/Icon'
+import { Button } from '@gild-ui/react/Button'
+import { Typography } from '@gild-ui/react/Typography'
+import { alpha } from '@gild-ui/react/css'
 
 export interface CookieNoticeProps {
   /** Body copy explaining the cookie situation. */

@@ -1,4 +1,4 @@
-import { styled } from '@soroush.tech/design-system'
+import { styled } from '@gild-ui/react/styled'
 import LogoSvg from 'src/assets/soroush.svg'
 
 interface LogoProps {

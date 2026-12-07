@@ -6,11 +6,11 @@ import {
   type FormValidateOrFn,
   type FormAsyncValidateOrFn,
 } from '@tanstack/react-form'
-import { type Theme } from '@soroush.tech/design-system'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { FormControl } from '@soroush.tech/design-system/FormControl'
-import { FormLabel, type FormLabelProps } from '@soroush.tech/design-system/FormLabel'
-import { FormHelperText } from '@soroush.tech/design-system/FormHelperText'
+import { type Theme } from '@gild-ui/core/theme'
+import { Flex } from '@gild-ui/react/Flex'
+import { FormControl } from '@gild-ui/react/FormControl'
+import { FormLabel, type FormLabelProps } from '@gild-ui/react/FormLabel'
+import { FormHelperText } from '@gild-ui/react/FormHelperText'
 
 /** The subset of control props Field injects when cloning its child. */
 interface BoundControlProps {

@@ -4,9 +4,9 @@ import {
   AccordionDetails,
   AccordionGroup,
   AccordionSummary,
-} from '@soroush.tech/design-system/Accordion'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Typography } from '@soroush.tech/design-system/Typography'
+} from '@gild-ui/react/Accordion'
+import { Card } from '@gild-ui/react/Card'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 
 const SECTIONS = [

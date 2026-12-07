@@ -1,5 +1,5 @@
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
 import { FontStyle } from 'src/common/FontStyle'
 import { CardTitle } from './CardTitle'
 

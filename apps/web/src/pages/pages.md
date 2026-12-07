@@ -8,12 +8,12 @@ Conventions for everything in `src/pages/`. Pages are Vike file-based routes - e
 
 `src/pages/` contains **route-level components and their Vike hook files**. Nothing else.
 
-| Belongs in `src/pages/`                                | Belongs elsewhere                                  |
-| ------------------------------------------------------ | -------------------------------------------------- |
-| `+Page.tsx` - the rendered page component              | Reusable UI → `src/common/`                        |
-| `+route.ts` - custom route matching logic              | Design primitives → `@soroush.tech/design-system/` |
-| `+onBeforeRender.ts` - SSR data prefetch               | Shared data / helpers → `src/utils/`               |
-| `+onBeforePrerenderStart.ts` - static path enumeration | Shared hooks → `src/hooks/`                        |
+| Belongs in `src/pages/`                                | Belongs elsewhere                     |
+| ------------------------------------------------------ | ------------------------------------- |
+| `+Page.tsx` - the rendered page component              | Reusable UI → `src/common/`           |
+| `+route.ts` - custom route matching logic              | Design primitives → `@gild-ui/react/` |
+| `+onBeforeRender.ts` - SSR data prefetch               | Shared data / helpers → `src/utils/`  |
+| `+onBeforePrerenderStart.ts` - static path enumeration | Shared hooks → `src/hooks/`           |
 
 ---
 
@@ -54,7 +54,7 @@ Rules:
 - **Always `export default`** - Vike requires a default export; no named exports alongside it
 - **Always wrap in `<Layout>`** - never render page content outside `Layout`
 - **Function name matches the route** - `ArticlesPage`, `DomainPage`, `AboutPage`; not `Page`, `App`, or anonymous
-- **Compose, don't build** - assemble from `src/section/`, `src/common/`, and `@soroush.tech/design-system/` components; keep `+Page.tsx` thin. Page-specific regions belong in `src/section/`, not inline in `+Page.tsx`
+- **Compose, don't build** - assemble from `src/section/`, `src/common/`, and `@gild-ui/react/` components; keep `+Page.tsx` thin. Page-specific regions belong in `src/section/`, not inline in `+Page.tsx`
 
 ---
 
@@ -64,7 +64,7 @@ One-off styled components that are specific to a single page live inline in `+Pa
 
 Rules:
 
-- Label every `styled()` call with `{ label: 'ComponentName' }` for readable Emotion class names
+- Label every `styled()` call with `{ label: 'ComponentName' }` for readable class names
 - Include a comment explaining why custom CSS is required
 - All colours reference theme tokens - no hardcoded hex values
 - Opacity uses the hex-suffix pattern: `${({ theme }) => theme.text.primary}80`

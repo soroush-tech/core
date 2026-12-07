@@ -1,19 +1,18 @@
 import { renderToString } from 'react-dom/server'
 import { escapeInject, dangerouslySkipEscape } from 'vike/server'
-import createEmotionServer from '@emotion/server/create-instance'
 import { Bootstrap } from '../common/Bootstrap'
 import type { OnRenderHtmlAsync } from 'vike/types'
-import { styleCache } from '@soroush.tech/design-system/engine'
+import { styleServer } from '@gild-ui/react/server'
 import faviconUrl from 'src/assets/soroush_logo.svg'
 import { buildHead } from './buildHead'
 
 export const onRenderHtml: OnRenderHtmlAsync = async (
   pageContext
 ): ReturnType<OnRenderHtmlAsync> => {
-  const { extractCriticalToChunks, constructStyleTagsFromChunks } = createEmotionServer(styleCache)
+  // Bootstrap renders under the library's styleCache, which styleServer reads the page's CSS from.
   const html = renderToString(<Bootstrap pageContext={pageContext} />)
-  const chunks = extractCriticalToChunks(html)
-  const styles = constructStyleTagsFromChunks(chunks)
+  const chunks = styleServer.extractCriticalToChunks(html)
+  const styles = styleServer.constructStyleTagsFromChunks(chunks)
   const template = `<!doctype html>
   <html lang="en">
    <head>

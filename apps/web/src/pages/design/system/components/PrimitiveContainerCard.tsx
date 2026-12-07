@@ -1,8 +1,8 @@
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Paper } from '@soroush.tech/design-system/Paper'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Paper } from '@gild-ui/react/Paper'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 
 const CONTAINERS = [
   { aspectRatio: '16/9', label: 'ASPECT: 16:9', token: 'TOKEN_SPACE_8' },

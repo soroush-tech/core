@@ -1,12 +1,12 @@
-import { Card } from '@soroush.tech/design-system/Card'
-import { Button } from '@soroush.tech/design-system/Button'
-import type { ButtonColor, ButtonSize } from '@soroush.tech/design-system/Button'
-import { Checkbox } from '@soroush.tech/design-system/Checkbox'
-import { Switch } from '@soroush.tech/design-system/Switch'
-import { TextInput } from '@soroush.tech/design-system/TextInput'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Radio } from '@soroush.tech/design-system/Radio'
+import { Card } from '@gild-ui/react/Card'
+import { Button } from '@gild-ui/react/Button'
+import type { ButtonColor, ButtonSize } from '@gild-ui/react/Button'
+import { Checkbox } from '@gild-ui/react/Checkbox'
+import { Switch } from '@gild-ui/react/Switch'
+import { TextInput } from '@gild-ui/react/TextInput'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import { Radio } from '@gild-ui/react/Radio'
 
 const COLORS: ButtonColor[] = [
   'default',

@@ -1,5 +1,6 @@
-import { styled } from '@soroush.tech/design-system'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { styled } from '@gild-ui/react/styled'
+import { Flex } from '@gild-ui/react/Flex'
+import { alpha } from '@gild-ui/react/css'
 
 // cursor has no styled-system prop. D3 class selectors live here since D3
 // appends SVG elements directly into this container.
@@ -84,7 +85,7 @@ export const GraphContainer = styled(Flex)`
   }
 
   .is-group-node .node-label {
-    font-size: ${({ theme }) => theme.fontSizes[0]}px;
+    font-size: ${({ theme }) => theme.fontSizes[0]};
     padding-top: 2px;
   }
   .node-expand-icon {
@@ -108,7 +109,7 @@ export const GraphContainer = styled(Flex)`
     stroke-width: 1.5px;
   }
   .is-category.is-expanded .node-ring {
-    fill: ${({ theme }) => theme.border.primary}20;
+    fill: ${({ theme }) => alpha(theme.border.primary, 0.125)};
     stroke-width: 2px;
   }
 `

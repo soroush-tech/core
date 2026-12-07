@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Fade } from '@soroush.tech/design-system/Fade'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Paper } from '@soroush.tech/design-system/Paper'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Button } from '@gild-ui/react/Button'
+import { Card } from '@gild-ui/react/Card'
+import { Fade } from '@gild-ui/react/Fade'
+import { Flex } from '@gild-ui/react/Flex'
+import { Paper } from '@gild-ui/react/Paper'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 
 export function FadeCard() {

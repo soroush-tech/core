@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Popover } from '@soroush.tech/design-system/Popover'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+import { Button } from '@gild-ui/react/Button'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Popover } from '@gild-ui/react/Popover'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 import { CardTitle } from './CardTitle'
 
 export function PopoverCard() {

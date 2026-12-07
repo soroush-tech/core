@@ -1,8 +1,9 @@
-import { styled } from '@soroush.tech/design-system'
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Grid } from '@soroush.tech/design-system/Grid'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { styled } from '@gild-ui/react/styled'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Grid } from '@gild-ui/react/Grid'
+import { Typography } from '@gild-ui/react/Typography'
+import { Link } from '@gild-ui/react/Link'
 import { stats, skills } from './ExperienceSummary.data'
 
 // palette.primary.main is not in the background scale, so the neon progress fill is
@@ -43,9 +44,16 @@ export function ExperienceSummary() {
             <View bg="grid" px={4} py={2}>
               <Typography variant="body2" color="secondary" fontStyle="italic" m={0}>
                 Active Contributor to Open Source:{' '}
-                <Typography as="span" variant="body2" color="primary" fontWeight="medium">
-                  @material-native-ui/theme-provider
-                </Typography>
+                <Link
+                  href="https://www.npmjs.com/~soroush_co"
+                  target="_blank"
+                  variant="body2"
+                  color="primary"
+                  fontWeight="medium"
+                  underline="hover"
+                >
+                  npmjs.com/~soroush_co
+                </Link>
               </Typography>
             </View>
           </Flex>

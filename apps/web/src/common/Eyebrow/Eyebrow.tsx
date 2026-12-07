@@ -1,6 +1,6 @@
-import { styled } from '@soroush.tech/design-system'
-import { Flex, type FlexProps } from '@soroush.tech/design-system/Flex'
-import { Typography, type TypographyProps } from '@soroush.tech/design-system/Typography'
+import { styled } from '@gild-ui/react/styled'
+import { Flex, type FlexProps } from '@gild-ui/react/Flex'
+import { Typography, type TypographyProps } from '@gild-ui/react/Typography'
 
 // palette.primary.main is not in theme.background scale
 const EyebrowRule = styled('span', { label: 'EyebrowRule' })`

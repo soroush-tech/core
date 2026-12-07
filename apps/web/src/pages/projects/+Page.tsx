@@ -1,6 +1,6 @@
 import { Layout } from 'src/common/Layout'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 
 function Projects() {
   return (

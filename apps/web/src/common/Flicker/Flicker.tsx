@@ -1,5 +1,6 @@
-import { keyframes, styled } from '@soroush.tech/design-system'
-import { Flex, type FlexProps } from '@soroush.tech/design-system/Flex'
+import { keyframes } from '@gild-ui/react/keyframes'
+import { styled } from '@gild-ui/react/styled'
+import { Flex, type FlexProps } from '@gild-ui/react/Flex'
 
 export type FlickerProps = FlexProps
 

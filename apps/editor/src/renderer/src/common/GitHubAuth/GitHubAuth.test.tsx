@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ThemeProvider } from '@soroush.tech/design-system/theme'
+import { ThemeProvider } from '@gild-ui/react/ThemeProvider'
 import { editorTheme } from '../../theme/editorTheme'
 import { GitHubAuth, type GitHubAuthProps } from './GitHubAuth'
 

@@ -1,10 +1,15 @@
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Icon } from '@soroush.tech/design-system/Icon'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import { Button } from '@gild-ui/react/Button'
+import { Icon } from '@gild-ui/react/Icon'
 import { PageHeader } from 'src/common/PageHeader'
 import { CommandSnippet } from 'src/common/CommandSnippet'
+import { StyleSheet } from '@gild-ui/react/StyleSheet'
+
+const styles = StyleSheet.create({
+  typography: { overflowWrap: 'anywhere' },
+})
 
 export interface PackageHeroProps {
   /** Full package name, e.g. `@soroush.tech/vite-plugin-msw-server`. */
@@ -54,7 +59,7 @@ export function PackageHero({
         letterSpacing="tighter"
         lineHeight="tight"
         mb={5}
-        style={{ overflowWrap: 'anywhere' }}
+        style={styles.typography}
       >
         {name}
       </Typography>

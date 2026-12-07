@@ -6,7 +6,7 @@ import {
   textColorTokens,
   typographyVariantTokens,
 } from 'src/test/utils/storiesOptions'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { Flex } from '@gild-ui/react/Flex'
 import { GlitchText } from './GlitchText'
 
 const meta = {

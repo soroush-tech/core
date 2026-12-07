@@ -1,10 +1,15 @@
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Icon } from '@soroush.tech/design-system/Icon'
-import { Card } from '@soroush.tech/design-system/Card'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Button } from '@gild-ui/react/Button'
+import { Icon } from '@gild-ui/react/Icon'
+import { Card } from '@gild-ui/react/Card'
 import { GlitchText } from 'src/common/GlitchText'
 import { Flicker } from 'src/common/Flicker'
+import { StyleSheet } from '@gild-ui/react/StyleSheet'
+
+const styles = StyleSheet.create({
+  flex2: { pointerEvents: 'none' },
+})
 
 export function NotFound() {
   return (
@@ -25,7 +30,7 @@ export function NotFound() {
             left={4}
             alignItems="center"
             justifyContent="center"
-            style={{ pointerEvents: 'none' }}
+            style={styles.flex2}
           >
             <Flicker>
               <Icon name="warning" color="primary" size="3.75rem" />

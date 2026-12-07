@@ -1,8 +1,8 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Grid } from '@soroush.tech/design-system/Grid'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Grid } from '@gild-ui/react/Grid'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 
 export function GridCard() {

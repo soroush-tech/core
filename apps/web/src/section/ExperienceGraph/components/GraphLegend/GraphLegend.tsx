@@ -1,12 +1,13 @@
-import { Fragment } from 'react'
-import { styled, css } from '@soroush.tech/design-system'
-import { useTheme } from '@soroush.tech/design-system/theme'
+import { Fragment, useMemo } from 'react'
+import { styled } from '@gild-ui/react/styled'
+import { alpha, css } from '@gild-ui/react/css'
+import { useTheme } from '@gild-ui/react/useTheme'
 import type { GraphChildProps } from 'src/common/NetworkGraph'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Pressable } from '@soroush.tech/design-system/Pressable'
-import { Switch } from '@soroush.tech/design-system/Switch'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Pressable } from '@gild-ui/react/Pressable'
+import { Switch } from '@gild-ui/react/Switch'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 
 // backdrop-filter and media query require CSS - can't be expressed as props.
 const LegendPanel = styled(View)`
@@ -19,7 +20,7 @@ const LegendPanel = styled(View)`
   padding: ${({ theme }) => theme.space[2]};
   padding-top: ${({ theme }) => theme.space[4]};
   overflow-y: auto;
-  background: ${({ theme }) => theme.background.paper}CC;
+  background: ${({ theme }) => alpha(theme.background.paper, 0.8)};
   backdrop-filter: blur(12px);
 
   @media (max-width: 1024px) {
@@ -63,7 +64,7 @@ const CategoryRow = styled(Pressable)`
 // border, background with opacity, and > span styles require CSS.
 const CategoryGlyph = styled(Flex)`
   border: 1px solid ${({ theme }) => theme.border.primary};
-  background: ${({ theme }) => theme.border.primary}1A;
+  background: ${({ theme }) => alpha(theme.border.primary, 0.1)};
 
   & > span {
     display: block;
@@ -172,7 +173,8 @@ function LegendChild({
   childrenOf,
 }: Readonly<LegendChildProps>) {
   const children = childrenOf(id, areaId)
-  const animationDelay = `${index * STAGGER_MS}ms`
+  // The stagger differs per row, so each row gets its own small entry (one class per index).
+  const animationDelay = useMemo(() => css({ animationDelay: `${index * STAGGER_MS}ms` }), [index])
 
   if (children.length === 0)
     return (
@@ -182,7 +184,7 @@ function LegendChild({
         fontSize={0}
         mb={1.5}
         color="secondary"
-        style={{ animationDelay }}
+        style={animationDelay}
       >
         <span>{titleById.get(id)}</span>
       </ChildRow>
@@ -195,7 +197,7 @@ function LegendChild({
         feedback="highlight"
         fontSize={0}
         mb={1.5}
-        style={{ animationDelay }}
+        style={animationDelay}
         aria-expanded={isExpanded}
         onClick={() => onToggle(id)}
       >

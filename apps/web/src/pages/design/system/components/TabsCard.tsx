@@ -1,7 +1,7 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Tab, TabContext, TabList, TabPanel } from '@soroush.tech/design-system/Tabs'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Card } from '@gild-ui/react/Card'
+import { Tab, TabContext, TabList, TabPanel } from '@gild-ui/react/Tabs'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 import { TABS } from './TabsCard.data'
 

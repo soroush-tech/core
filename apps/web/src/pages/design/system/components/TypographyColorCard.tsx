@@ -1,7 +1,7 @@
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import type { TextColorToken } from '@soroush.tech/design-system/Typography'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import type { TextColorToken } from '@gild-ui/react/Typography'
 
 const COLORS: TextColorToken[] = [
   'initial',

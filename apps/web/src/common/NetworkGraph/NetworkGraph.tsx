@@ -5,7 +5,7 @@ import { GraphHeader } from './components/GraphHeader'
 import { useGraphSimulation } from './hooks/useGraphSimulation'
 import { useGraphState } from './hooks/useGraphState'
 import type { GraphChildProps, GraphData } from './NetworkGraph.types'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { Flex } from '@gild-ui/react/Flex'
 
 export interface NetworkGraphProps {
   /** The fully-derived render graph to display. */

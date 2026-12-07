@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Icon, type IconName } from '@soroush.tech/design-system/Icon'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Icon, type IconName } from '@gild-ui/react/Icon'
 import {
   ToggleButton,
   ToggleButtonGroup,
   type ToggleButtonValue,
-} from '@soroush.tech/design-system/ToggleButton'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+} from '@gild-ui/react/ToggleButton'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 import { CardTitle } from './CardTitle'
 
 const LAYOUTS: { value: string; icon: IconName; label: string }[] = [

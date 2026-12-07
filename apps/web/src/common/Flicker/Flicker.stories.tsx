@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { gap, m, p } from 'src/test/utils/storiesArgs'
 import { flexAlignItemsTokens, flexJustifyContentTokens } from 'src/test/utils/storiesOptions'
-import { Icon } from '@soroush.tech/design-system/Icon'
+import { Icon } from '@gild-ui/react/Icon'
 import { Flicker } from './Flicker'
 
 const meta = {

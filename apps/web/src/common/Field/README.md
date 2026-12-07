@@ -2,9 +2,9 @@
 
 The single bridge between the design-system form layer and **TanStack Form**. It wraps `form.Field`,
 derives the error-display flag, and composes `FormControl`, `FormLabel`, and `FormHelperText`
-(`@soroush.tech/design-system`) so id / `htmlFor` / `aria-describedby` wiring is automatic.
+(`@gild-ui/react`) so id / `htmlFor` / `aria-describedby` wiring is automatic.
 
-`Field` lives in the app, not `@soroush.tech/design-system` - it's the only piece of the form layer
+`Field` lives in the app, not `@gild-ui/react` - it's the only piece of the form layer
 coupled to TanStack Form; everything it composes is form-library-agnostic.
 
 **Type safety:** `Field` is generic over the form instance, so `name` is checked against the form's

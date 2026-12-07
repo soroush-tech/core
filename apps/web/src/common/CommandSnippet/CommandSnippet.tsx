@@ -1,9 +1,9 @@
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Icon } from '@soroush.tech/design-system/Icon'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { type ViewProps } from '@soroush.tech/design-system/View'
-import { useCopyToClipboard } from '@soroush.tech/hooks/useCopyToClipboard'
+import { Flex } from '@gild-ui/react/Flex'
+import { Button } from '@gild-ui/react/Button'
+import { Icon } from '@gild-ui/react/Icon'
+import { Typography } from '@gild-ui/react/Typography'
+import { type ViewProps } from '@gild-ui/react/View'
+import { useCopyToClipboard } from '@gild-ui/hooks/useCopyToClipboard'
 
 export interface CommandSnippetProps extends ViewProps {
   /** Shell command shown after a `$` prompt and copied to the clipboard on click. */

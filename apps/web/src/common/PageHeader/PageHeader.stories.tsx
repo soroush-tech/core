@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Typography } from '@gild-ui/react/Typography'
 import { minHeight } from 'src/test/utils/storiesArgs'
 import { PageHeader } from './PageHeader'
 

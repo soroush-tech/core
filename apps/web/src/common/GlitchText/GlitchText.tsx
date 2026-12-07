@@ -1,9 +1,6 @@
-import { keyframes, styled } from '@soroush.tech/design-system'
-import {
-  Typography,
-  type TypographyProps,
-  type TextColorToken,
-} from '@soroush.tech/design-system/Typography'
+import { keyframes } from '@gild-ui/react/keyframes'
+import { styled } from '@gild-ui/react/styled'
+import { Typography, type TypographyProps, type TextColorToken } from '@gild-ui/react/Typography'
 
 export interface GlitchTextProps extends TypographyProps {
   /** theme.text token for the first RGB-split layer (also the glyph fill). Default: 'primary'. */

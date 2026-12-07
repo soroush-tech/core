@@ -1,4 +1,4 @@
-// Emotion injects runtime <style> tags, so inline styles must stay allowed.
+// The styling engine injects runtime <style> tags, so inline styles must stay allowed.
 const BASE_DIRECTIVES = [
   "default-src 'self'",
   "style-src 'self' 'unsafe-inline'",

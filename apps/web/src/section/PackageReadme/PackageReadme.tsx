@@ -1,5 +1,5 @@
-import { Preview } from '@soroush.tech/markdown'
-import { View } from '@soroush.tech/design-system/View'
+import { Preview } from '@gild-ui/react-markdown'
+import { View } from '@gild-ui/react/View'
 import { stripReadmeChrome } from './utils'
 
 export interface PackageReadmeProps {

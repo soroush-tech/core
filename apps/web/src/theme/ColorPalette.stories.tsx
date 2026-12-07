@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ColorPalette } from 'src/theme/ColorPalette'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
 import * as colors from 'src/theme/colors'
 
 const paletteEntries = Object.entries(colors) as [string, Record<string | number, string>][]

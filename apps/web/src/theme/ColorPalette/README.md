@@ -27,7 +27,7 @@ Displays a named color palette as a card: a header swatch showing the base color
 }
 ```
 
-All registered palettes are in `@soroush.tech/design-system/colors/`.
+All registered palettes are in `src/theme/colors/`.
 
 ---
 
@@ -58,7 +58,7 @@ Each shade swatch exposes its hex value as a `title` tooltip.
 ## Examples
 
 ```tsx
-import { kineticGreen } from '@soroush.tech/design-system/colors/kineticGreen'
+import { kineticGreen } from 'src/theme/colors/kineticGreen'
 ;<ColorPalette name="PRIMARY" palette={kineticGreen} />
 ```
 

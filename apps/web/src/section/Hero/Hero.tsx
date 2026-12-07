@@ -1,6 +1,6 @@
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Button } from '@soroush.tech/design-system/Button'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import { Button } from '@gild-ui/react/Button'
 import { Eyebrow } from 'src/common/Eyebrow'
 import { PageHeader } from 'src/common/PageHeader'
 

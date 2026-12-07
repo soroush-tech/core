@@ -1,5 +1,5 @@
-import { View } from '@soroush.tech/design-system/View'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { View } from '@gild-ui/react/View'
+import { Typography } from '@gild-ui/react/Typography'
 
 export function GroundUp() {
   return (

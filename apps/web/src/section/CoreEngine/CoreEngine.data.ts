@@ -1,4 +1,4 @@
-import { type IconName } from '@soroush.tech/design-system/Icon'
+import { type IconName } from '@gild-ui/react/Icon'
 
 export const specs: Array<{ name: string; icon: IconName }> = [
   { name: 'TypeScript', icon: 'code' },
