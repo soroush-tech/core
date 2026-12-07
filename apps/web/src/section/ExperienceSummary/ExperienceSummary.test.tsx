@@ -18,9 +18,11 @@ describe('ExperienceSummary', () => {
       expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Professional Summary')
     })
 
-    it('renders the open-source contribution handle', () => {
+    it('links the open-source packages to the npm profile in a new tab', () => {
       renderWithTheme(<ExperienceSummary />)
-      expect(screen.getByText('@material-native-ui/theme-provider')).toBeInTheDocument()
+      const link = screen.getByRole('link', { name: 'npmjs.com/~soroush_co' })
+      expect(link).toHaveAttribute('href', 'https://www.npmjs.com/~soroush_co')
+      expect(link).toHaveAttribute('target', '_blank')
     })
 
     it.each(stats)('renders the $value stat ($label)', ({ value, label }) => {
