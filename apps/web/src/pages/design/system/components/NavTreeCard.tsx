@@ -1,7 +1,7 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { NavGroup, NavLink, NavTree } from '@soroush.tech/design-system/NavTree'
-import { View } from '@soroush.tech/design-system/View'
+import { Card } from '@gild-ui/react/Card'
+import { NavGroup, NavLink, NavTree } from '@gild-ui/react/NavTree'
+import { View } from '@gild-ui/react/View'
 import { CardTitle } from './CardTitle'
 import { NAV_GROUPS } from './NavTreeCard.data'
 

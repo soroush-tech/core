@@ -2,10 +2,13 @@ import type { Preview } from '@storybook/react-vite'
 import { withThemeFromJSXProvider } from '@storybook/addon-themes'
 import { mswLoader } from 'msw-storybook-addon/csf3'
 import type { PageContext as VikePageContext } from 'vike/types'
-import { ThemeProvider } from '@soroush.tech/design-system/theme'
+import { ThemeProvider } from '@gild-ui/react/ThemeProvider'
 import { light, dark } from '../src/theme/themes'
 import { GlobalStyles } from '../src/theme/GlobalStyles'
 import { PageContext } from '../src/common/PageContext'
+import { setup } from '../src/theme/setup'
+
+setup()
 
 const preview: Preview = {
   parameters: {

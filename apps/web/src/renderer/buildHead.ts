@@ -33,7 +33,7 @@ const isMetaTag = (value: unknown): value is MetaTag => {
   return typeof tag.name === 'string' || typeof tag.property === 'string'
 }
 
-// 'unsafe-inline' styles are required by Emotion's critical-CSS extraction;
+// 'unsafe-inline' styles are required by the styling engine's critical-CSS extraction;
 // *.githubusercontent.com covers avatars and gist-proxied images.
 // challenges.cloudflare.com loads the Turnstile script and renders its challenge
 // in an iframe (frame-src - otherwise default-src 'self' would block it).

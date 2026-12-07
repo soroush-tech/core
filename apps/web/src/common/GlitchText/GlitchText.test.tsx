@@ -20,7 +20,8 @@ describe('GlitchText', () => {
   describe('props', () => {
     it('forwards a responsive fontSize', () => {
       renderWithTheme(<GlitchText fontSize={[5, 6]}>404</GlitchText>)
-      expect(screen.getByText('404')).toHaveStyle({ fontSize: '32px' })
+      // jsdom's window is 1024px wide, so the second value (from sm up) applies: fontSizes[6].
+      expect(screen.getByText('404')).toHaveStyle({ fontSize: '48px' })
     })
 
     it('maps color / secondaryColor onto the glitch CSS variables', () => {
@@ -44,7 +45,7 @@ describe('GlitchText', () => {
           </GlitchText>
         </>
       )
-      // The two variants use different keyframes, so emotion hashes them to different classes.
+      // The two variants use different keyframes, so the engine hashes them to different classes.
       expect(screen.getByTestId('inverted').className).not.toBe(
         screen.getByTestId('normal').className
       )

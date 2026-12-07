@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Sidebar, SidebarItem } from '@soroush.tech/design-system/Sidebar'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Button } from '@gild-ui/react/Button'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Sidebar, SidebarItem } from '@gild-ui/react/Sidebar'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
-import type { IconName } from '@soroush.tech/design-system/Icon'
+import type { IconName } from '@gild-ui/react/Icon'
 
 const ITEMS: { id: string; icon: IconName; label: string; description: string }[] = [
   { id: 'home', icon: 'home', label: 'HOME', description: 'Overview of the workspace.' },

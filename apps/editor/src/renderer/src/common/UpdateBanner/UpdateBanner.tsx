@@ -1,8 +1,8 @@
-import { styled } from '@soroush.tech/design-system'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Pressable } from '@soroush.tech/design-system/Pressable'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { styled } from '@gild-ui/react/styled'
+import { Button } from '@gild-ui/react/Button'
+import { Flex } from '@gild-ui/react/Flex'
+import { Pressable } from '@gild-ui/react/Pressable'
+import { Typography } from '@gild-ui/react/Typography'
 import { useEffect, useState } from 'react'
 import { CrossMark } from '../../assets/CrossMark'
 

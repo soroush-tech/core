@@ -1,8 +1,8 @@
-import { styled } from '@soroush.tech/design-system'
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Grid } from '@soroush.tech/design-system/Grid'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { styled } from '@gild-ui/react/styled'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Grid } from '@gild-ui/react/Grid'
+import { Typography } from '@gild-ui/react/Typography'
 import { stats, skills } from './ExperienceSummary.data'
 
 // palette.primary.main is not in the background scale, so the neon progress fill is

@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithTheme } from 'src/test/utils/wrapper'
-import { COPIED_RESET_MS } from '@soroush.tech/hooks/useCopyToClipboard'
+import { COPIED_RESET_MS } from '@gild-ui/hooks/useCopyToClipboard'
 import { CommandSnippet } from './CommandSnippet'
 
 const writeText = vi.fn()

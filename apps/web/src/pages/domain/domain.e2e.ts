@@ -30,6 +30,9 @@ test('domain page renders the hero and all domain cards', async ({ page }) => {
 
 test('about page links through to the domain page', async ({ page }) => {
   await page.goto('/about')
+  // Wait for hydration so Vike's client router intercepts the click; before it, the anchor does a
+  // full document navigation, which the server normalizes to /domain (no trailing slash).
+  await page.waitForLoadState('networkidle')
 
   await page.getByRole('link', { name: 'ALL_DOMAINS' }).click()
 

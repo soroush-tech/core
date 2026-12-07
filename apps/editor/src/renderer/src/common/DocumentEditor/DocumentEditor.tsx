@@ -1,11 +1,11 @@
 import { useState, type SyntheticEvent } from 'react'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { Flex } from '@gild-ui/react/Flex'
 import {
   ToggleButton,
   ToggleButtonGroup,
   type ToggleButtonValue,
-} from '@soroush.tech/design-system/ToggleButton'
-import { Control, Editor, LiveEdit, Preview, Toolbar } from '@soroush.tech/markdown'
+} from '@gild-ui/react/ToggleButton'
+import { Control, Editor, LiveEdit, Preview, Toolbar } from '@gild-ui/react-markdown'
 
 export interface EditorSelection {
   start: number

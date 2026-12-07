@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ThemeProvider } from '@soroush.tech/design-system/theme'
+import { ThemeProvider } from '@gild-ui/react/ThemeProvider'
 import type { GistDraft } from '../../../../shared/ipc'
 import { editorTheme } from '../../theme/editorTheme'
 import { GistFiles } from './GistFiles'

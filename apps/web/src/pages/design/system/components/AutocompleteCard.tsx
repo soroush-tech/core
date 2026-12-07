@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Autocomplete } from '@soroush.tech/design-system/Autocomplete'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Autocomplete } from '@gild-ui/react/Autocomplete'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 import { REGIONS, STACK_TAGS } from './AutocompleteCard.data'
 

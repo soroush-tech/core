@@ -1,6 +1,9 @@
 import { setProjectAnnotations } from '@storybook/react-vite'
 import * as a11yAddonAnnotations from '@storybook/addon-a11y/preview'
 import * as projectAnnotations from './preview'
+import { setup } from '../src/theme/setup'
+
+setup()
 
 // Register project annotations so @storybook/addon-vitest skips injecting
 // its own setup-file-with-project-annotations.js (which uses an unresolvable

@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-vi.mock('@emotion/server/create-instance', () => ({
-  default: vi.fn(() => ({
+vi.mock('@gild-ui/react/server', () => ({
+  styleServer: {
     extractCriticalToChunks: vi.fn(() => ({ html: '<div />', styles: [] })),
-    constructStyleTagsFromChunks: vi.fn(() => '<style data-emotion="soroush"></style>'),
-  })),
+    constructStyleTagsFromChunks: vi.fn(() => '<style data-umber="soroush"></style>'),
+  },
 }))
 vi.mock('react-dom/server', () => ({ renderToString: vi.fn(() => '<div id="app" />') }))
 vi.mock('vike/server', () => ({
@@ -14,19 +14,14 @@ vi.mock('vike/server', () => ({
   dangerouslySkipEscape: (s: string) => s,
 }))
 vi.mock('../common/Bootstrap', () => ({ Bootstrap: () => null }))
-vi.mock('@soroush.tech/design-system/engine', () => ({ styleCache: { key: 'soroush' } }))
 
 import { onRenderHtml } from './+onRenderHtml'
-import createEmotionServer from '@emotion/server/create-instance'
+import { styleServer } from '@gild-ui/react/server'
 import { renderToString } from 'react-dom/server'
 
 describe('+onRenderHtml', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(createEmotionServer).mockReturnValue({
-      extractCriticalToChunks: vi.fn(() => ({ html: '<div />', styles: [] })),
-      constructStyleTagsFromChunks: vi.fn(() => '<style data-emotion="soroush"></style>'),
-    } as unknown as ReturnType<typeof createEmotionServer>)
   })
 
   it('calls renderToString with Bootstrap', async () => {
@@ -34,23 +29,22 @@ describe('+onRenderHtml', () => {
     expect(renderToString).toHaveBeenCalled()
   })
 
-  it('calls createEmotionServer with the style cache', async () => {
-    await onRenderHtml({} as never)
-    expect(createEmotionServer).toHaveBeenCalledWith({ key: 'soroush' })
-  })
-
   it('extracts critical chunks from the rendered HTML', async () => {
     await onRenderHtml({} as never)
-    expect(
-      vi.mocked(createEmotionServer).mock.results[0].value.extractCriticalToChunks
-    ).toHaveBeenCalledWith('<div id="app" />')
+    expect(styleServer.extractCriticalToChunks).toHaveBeenCalledWith('<div id="app" />')
   })
 
-  it('constructs style tags from chunks', async () => {
+  it('constructs style tags from the chunks', async () => {
     await onRenderHtml({} as never)
-    expect(
-      vi.mocked(createEmotionServer).mock.results[0].value.constructStyleTagsFromChunks
-    ).toHaveBeenCalled()
+    expect(styleServer.constructStyleTagsFromChunks).toHaveBeenCalledWith({
+      html: '<div />',
+      styles: [],
+    })
+  })
+
+  it('puts the style tags in the head', async () => {
+    const result = (await onRenderHtml({} as never)) as unknown as { __html: string }
+    expect(result.__html).toMatch(/<style data-umber="soroush"><\/style>\s*<\/head>/)
   })
 
   it('returns a defined result from escapeInject', async () => {

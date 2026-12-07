@@ -1,8 +1,8 @@
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Grid } from '@soroush.tech/design-system/Grid'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { type IconName } from '@soroush.tech/design-system/Icon'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Grid } from '@gild-ui/react/Grid'
+import { Typography } from '@gild-ui/react/Typography'
+import { type IconName } from '@gild-ui/react/Icon'
 import { IconCard } from 'src/common/IconCard'
 import { Eyebrow } from 'src/common/Eyebrow'
 

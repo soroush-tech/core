@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { height } from 'src/test/utils/storiesArgs'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Typography } from '@gild-ui/react/Typography'
 import { Blueprint } from './Blueprint'
 
 const blueprintVariantTokens = ['line', 'dot'] as const

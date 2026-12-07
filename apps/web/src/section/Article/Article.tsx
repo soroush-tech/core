@@ -1,6 +1,6 @@
-import { Preview } from '@soroush.tech/markdown'
+import { Preview } from '@gild-ui/react-markdown'
 import type { Gist } from 'src/types/github'
-import { View } from '@soroush.tech/design-system/View'
+import { View } from '@gild-ui/react/View'
 
 export interface ArticleProps {
   data: Gist

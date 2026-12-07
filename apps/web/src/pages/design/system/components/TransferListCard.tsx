@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { TransferList } from '@soroush.tech/design-system/TransferList'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Card } from '@gild-ui/react/Card'
+import { TransferList } from '@gild-ui/react/TransferList'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 import { ROUTES } from './TransferListCard.data'
 

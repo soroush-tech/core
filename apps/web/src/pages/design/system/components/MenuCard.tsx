@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { ContextMenu, Menu, MenuDivider } from '@soroush.tech/design-system/Menu'
-import { MenuItem } from '@soroush.tech/design-system/MenuItem'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Button } from '@gild-ui/react/Button'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { ContextMenu, Menu, MenuDivider } from '@gild-ui/react/Menu'
+import { MenuItem } from '@gild-ui/react/MenuItem'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 
 export function MenuCard() {

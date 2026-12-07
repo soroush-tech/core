@@ -14,6 +14,10 @@ const inputFor = (title: string) =>
 // carrying button semantics - a native <button> may not contain the Flex divs
 // these rows are built from.
 const rowOf = (title: string) => screen.getByText(title).closest('[role="button"]')!
+// The panel is hidden at 1024px and narrower (a desktop-only legend), and jsdom's window is
+// 1024px wide, so role queries include hidden elements: what they check is the role, not the
+// viewport.
+const hidden = { hidden: true } as const
 
 const baseProps: React.ComponentProps<typeof GraphLegend> = {
   topLevelIds,
@@ -104,7 +108,7 @@ describe('GraphLegend', () => {
     for (const title of ['Parent', 'Child 1']) {
       expect(rowOf(title)).toHaveAttribute('tabindex', '0')
     }
-    expect(screen.getAllByRole('button')).toHaveLength(2)
+    expect(screen.getAllByRole('button', hidden)).toHaveLength(2)
     // A leaf has nothing to expand, so it stays a plain, non-interactive row.
     expect(screen.getByText('Grandchild 1').closest('[role="button"]')).toBeNull()
   })
@@ -218,13 +222,13 @@ describe('GraphLegend', () => {
 
   it('shows the legacy switch and reflects showOptional when there are optional nodes', () => {
     renderLegend({ hasOptional: true, showOptional: true })
-    expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true)
+    expect((screen.getByRole('switch', hidden) as HTMLInputElement).checked).toBe(true)
   })
 
   it('calls onToggleOptional when the legacy switch is clicked', () => {
     const onToggleOptional = vi.fn()
     renderLegend({ hasOptional: true, onToggleOptional })
-    fireEvent.click(screen.getByRole('switch'))
+    fireEvent.click(screen.getByRole('switch', hidden))
     expect(onToggleOptional).toHaveBeenCalled()
   })
 })

@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from 'react'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { CircularProgress } from '@soroush.tech/design-system/CircularProgress'
+import { Flex } from '@gild-ui/react/Flex'
+import { CircularProgress } from '@gild-ui/react/CircularProgress'
 import { Header } from 'src/common/Header'
 import { Footer } from 'src/common/Footer'
 import { CookieNotice } from 'src/common/CookieNotice'

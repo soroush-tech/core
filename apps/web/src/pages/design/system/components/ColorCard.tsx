@@ -1,7 +1,7 @@
 import { forestGreen, kineticGreen, kineticSurface, lightSurface } from 'src/theme/colors'
-import { Card } from '@soroush.tech/design-system/Card'
+import { Card } from '@gild-ui/react/Card'
 import { ColorPalette } from 'src/theme/ColorPalette'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { Flex } from '@gild-ui/react/Flex'
 import { useThemeMode } from 'src/theme/useThemeMode'
 import { CardTitle } from './CardTitle'
 

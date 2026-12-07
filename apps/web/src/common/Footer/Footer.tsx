@@ -1,12 +1,13 @@
-import { keyframes, styled } from '@soroush.tech/design-system'
-import { View } from '@soroush.tech/design-system/View'
+import { keyframes } from '@gild-ui/react/keyframes'
+import { styled } from '@gild-ui/react/styled'
+import { View } from '@gild-ui/react/View'
 import { Logo } from 'src/common/Logo'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Grid } from '@soroush.tech/design-system/Grid'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Flex } from '@gild-ui/react/Flex'
+import { Grid } from '@gild-ui/react/Grid'
+import { Typography } from '@gild-ui/react/Typography'
 import { Navbar } from 'src/common/Navbar'
-import { Quote } from '@soroush.tech/design-system/Quote'
-import { alpha } from '@soroush.tech/design-system/utils'
+import { Quote } from '@gild-ui/react/Quote'
+import { alpha } from '@gild-ui/react/css'
 
 // One column at xs, two at sm and md, four from lg
 const COLUMN = { xs: 4, sm: 4, md: 6, lg: 3 }
@@ -43,7 +44,7 @@ const pulseAnim = keyframes`
 const TerminalText = styled('span', { label: 'TerminalText' })`
   display: block;
   font-family: ${({ theme }) => theme.fonts.mono};
-  font-size: ${({ theme }) => theme.fontSizes[0]}px;
+  font-size: ${({ theme }) => theme.fontSizes[0]};
   color: ${({ theme }) => theme.text.secondary};
   white-space: nowrap;
   overflow: hidden;

@@ -1,8 +1,8 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Link } from '@soroush.tech/design-system/Link'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Link } from '@gild-ui/react/Link'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 
 export function LinkCard() {

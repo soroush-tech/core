@@ -1,8 +1,13 @@
 import type { ReactNode } from 'react'
-import { styled } from '@soroush.tech/design-system'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+import { styled } from '@gild-ui/react/styled'
+import { Card } from '@gild-ui/react/Card'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
+import { StyleSheet } from '@gild-ui/react/StyleSheet'
+
+const styles = StyleSheet.create({
+  view: { pointerEvents: 'none' },
+})
 
 export interface GraphHeaderProps {
   activeNode: string
@@ -20,7 +25,7 @@ const Title = styled(Typography)`
 
 export function GraphHeader({ activeNode, heading }: Readonly<GraphHeaderProps>) {
   return (
-    <View position="absolute" top="2rem" left="2rem" zIndex={10} style={{ pointerEvents: 'none' }}>
+    <View position="absolute" top="2rem" left="2rem" zIndex={10} style={styles.view}>
       <Card variant="bracketBox" elevation={0} bg="transparent" p={2} mb={1}>
         <Title as="h1" fontWeight="bold" m={0} color="initial">
           {heading}

@@ -1,7 +1,10 @@
 import { screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { renderWithTheme } from 'src/test/utils/wrapper'
+import { StyleSheet } from '@gild-ui/react/StyleSheet'
 import { DomainCard } from './DomainCard'
+
+const overrides = StyleSheet.create({ full: { gridColumn: '1 / -1' } })
 
 const defaultProps = {
   index: 1,
@@ -119,9 +122,7 @@ describe('DomainCard', () => {
     })
 
     it('forwards style prop', () => {
-      const { container } = renderWithTheme(
-        <DomainCard {...defaultProps} style={{ gridColumn: '1 / -1' }} />
-      )
+      const { container } = renderWithTheme(<DomainCard {...defaultProps} style={overrides.full} />)
       expect(container.firstChild).toHaveStyle({ gridColumn: '1 / -1' })
     })
   })

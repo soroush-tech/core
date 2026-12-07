@@ -1,9 +1,9 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { TextInput } from '@soroush.tech/design-system/TextInput'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { TextInput } from '@gild-ui/react/TextInput'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 import { CardTitle } from './CardTitle'
 
 export function TextInputCard() {

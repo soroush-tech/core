@@ -169,7 +169,7 @@ Globs live in [`pnpm-workspace.yaml`](./pnpm-workspace.yaml) (`apps/*`,
 | **Monorepo**      | **pnpm** workspaces                   | Cheap internal packages with `workspace:*` links and no publish step for internal use.                  |
 | **Packaging**     | **tsdown**                            | Builds publishable packages (ESM/CJS + types) without the deprecated config that breaks under TS 6.     |
 | **Lint & format** | **oxlint** + **oxfmt** + husky        | `--deny-warnings` and a pre-commit gate keep the tree always-green.                                     |
-| **Styling**       | `@soroush.tech/design-system`         | Token-driven, prop-based styling with a typed design system and its own styling engine - no ad-hoc CSS. |
+| **Styling**       | Gild UI (`@gild-ui/react`)            | Token-driven, prop-based styling with a typed design system and its own styling engine - no ad-hoc CSS. |
 | **Data**          | **TanStack Query**                    | Declarative server-state with caching.                                                                  |
 | **Forms**         | **TanStack Form** + **zod**           | Headless, type-safe form state and schema-validated (used by the contact form).                         |
 | **Backend**       | **Hono** on **Cloudflare Workers**    | Type-safe edge API with OpenAPI docs (`@hono/swagger-ui`), backed by **D1** and deployed via Wrangler.  |

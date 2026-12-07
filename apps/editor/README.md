@@ -4,7 +4,7 @@ An Electron app for writing markdown: documents live on disk or as GitHub
 gists (with an offline draft sandbox), and any selection - or the whole
 document - can be rewritten by describing the change, which runs through the
 **local `claude` CLI** using whatever account is signed in on the machine.
-Built on `@soroush.tech/design-system` and `@soroush.tech/markdown`.
+Built on Gild UI: `@gild-ui/react` and `@gild-ui/react-markdown`.
 
 ## Scripts
 

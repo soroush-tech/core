@@ -1,7 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { beforeAll, afterEach, afterAll, vi } from 'vitest'
 import { server } from 'src/test/mocks/server'
-import { installPopover } from '@soroush.tech/design-system/testing'
+import { installPopover } from '@gild-ui/react/testing'
+import { setup } from './theme/setup'
+
+setup()
 
 installPopover()
 

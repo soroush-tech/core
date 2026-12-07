@@ -1,6 +1,6 @@
-import type { Theme } from '@soroush.tech/design-system'
-import { baseTheme, createTheme } from '@soroush.tech/design-system/theme'
-import { alpha, generateBoxShadow } from '@soroush.tech/design-system/utils'
+import type { ThemeLayout } from '@gild-ui/core/theme'
+import { baseTheme, createTheme, defineThemes } from '@gild-ui/core/theme'
+import { alpha, generateBoxShadow } from '@gild-ui/core/utils'
 import {
   blackAlpha,
   carbonBlack,
@@ -36,20 +36,21 @@ const darkShadows = Array.from({ length: 25 }, (_, elevation) =>
 
 // The site's page frame on the layout grid: a 32px margin at every size and 1280px of
 // content (max-width is border-box, so it carries both margins: 1280 + 2 × 32).
-const layout: Theme['layout'] = {
+const layout: ThemeLayout = {
   xs: { content: { margin: 4 } },
   md: { content: { margin: 4 } },
   lg: { content: { maxWidth: '1344px' } },
   xl: { content: { maxWidth: '1344px' } },
 }
 
-export const light: Theme = createTheme(baseTheme, {
+const lightTheme = createTheme(baseTheme, {
   name: 'light',
   colorScheme: 'light',
   logoFilter: 'brightness(0)',
   portraitBlend: 'multiply',
   portraitOpacity: 1,
   shadow: { color: carbonBlack[900], opacity: 0.1 },
+  switch: { thumb: neutral[100] },
   palette: {
     default: {
       main: carbonBlack[500],
@@ -106,6 +107,8 @@ export const light: Theme = createTheme(baseTheme, {
     terminal: lightSurface[600], // #e2e2e2
     grid: alpha(softGreen[600], 0.2),
     transparent: blackAlpha[0],
+    scrollbar: alpha(neutral[700], 0.5),
+    scrollbarTrack: alpha(neutral[500], 0.5),
   },
   text: {
     inherit: 'inherit',
@@ -144,13 +147,14 @@ export const light: Theme = createTheme(baseTheme, {
   layout,
 })
 
-export const dark: Theme = createTheme(baseTheme, {
+const darkTheme = createTheme(baseTheme, {
   name: 'dark',
   colorScheme: 'dark',
   logoFilter: 'brightness(0) invert(1)',
   portraitBlend: 'screen',
   portraitOpacity: 0.8,
   shadow: { color: carbonBlack[900], opacity: 0.4 },
+  switch: { thumb: neutral[100] },
   palette: {
     default: {
       main: kineticSurface[600],
@@ -207,6 +211,8 @@ export const dark: Theme = createTheme(baseTheme, {
     terminal: carbonBlack[900],
     grid: alpha(kineticGreen[500], 0.06),
     transparent: blackAlpha[0],
+    scrollbar: alpha(neutral[500], 0.5),
+    scrollbarTrack: alpha(neutral[800], 0.5),
   },
   text: {
     inherit: 'inherit',
@@ -245,9 +251,21 @@ export const dark: Theme = createTheme(baseTheme, {
   layout,
 })
 
-const themes = {
-  light,
-  dark,
-}
+export const themes = defineThemes({ light: lightTheme, dark: darkTheme }, {})
+
+export const { light, dark } = themes
 
 export default themes
+
+declare module '@gild-ui/core/theme' {
+  interface Register {
+    themes: typeof themes
+  }
+}
+
+// Style props take raw values (p="13px") as in 2.x; remove this block and they take only your themes' tokens: https://gild-ui.soroush.design/react/theme/#defining-and-registering-your-themes
+declare module '@soroush.tech/styled-system' {
+  interface Register {
+    values: 'wide'
+  }
+}

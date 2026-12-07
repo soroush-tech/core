@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react'
-import { Card, type CardProps } from '@soroush.tech/design-system/Card'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { type IconName } from '@soroush.tech/design-system/Icon'
+import { Card, type CardProps } from '@gild-ui/react/Card'
+import { Typography } from '@gild-ui/react/Typography'
+import { type IconName } from '@gild-ui/react/Icon'
 
 export interface IconCardProps {
   /** Icon registry name shown at the top of the card. */

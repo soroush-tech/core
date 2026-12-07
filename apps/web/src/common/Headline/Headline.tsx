@@ -1,8 +1,8 @@
-import { styled } from '@soroush.tech/design-system'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
-import { alpha } from '@soroush.tech/design-system/utils'
+import { styled } from '@gild-ui/react/styled'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
+import { alpha } from '@gild-ui/react/css'
 
 const Divider = styled(View, { label: 'Divider' })`
   height: 1px;

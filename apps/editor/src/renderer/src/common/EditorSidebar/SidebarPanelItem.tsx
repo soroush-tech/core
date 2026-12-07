@@ -1,7 +1,7 @@
 import { useContext, useEffect, type ReactNode } from 'react'
-import { Portal } from '@soroush.tech/design-system/Portal'
-import { Pressable } from '@soroush.tech/design-system/Pressable'
-import { SidebarContext } from '@soroush.tech/design-system/Sidebar'
+import { Portal } from '@gild-ui/react/Portal'
+import { Pressable } from '@gild-ui/react/Pressable'
+import { SidebarContext } from '@gild-ui/react/Sidebar'
 
 export interface SidebarPanelItemProps {
   /** Row content in the rail - any node, which is the reason this is not a `SidebarItem`. */

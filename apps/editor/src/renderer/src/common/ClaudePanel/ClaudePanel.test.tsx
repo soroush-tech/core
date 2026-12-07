@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ThemeProvider } from '@soroush.tech/design-system/theme'
+import { ThemeProvider } from '@gild-ui/react/ThemeProvider'
 import type { ClaudeEvent } from '../../../../shared/ipc'
 import { editorTheme } from '../../theme/editorTheme'
 import { GIST_DRAG_TYPE } from '../../utils/gistDrag'

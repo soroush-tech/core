@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Snackbar } from '@soroush.tech/design-system/Snackbar'
+import { Button } from '@gild-ui/react/Button'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
+import { Snackbar } from '@gild-ui/react/Snackbar'
 import { CardTitle } from './CardTitle'
 
 const AUTO_HIDE_MS = 4000

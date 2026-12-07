@@ -1,10 +1,10 @@
-import { styled } from '@soroush.tech/design-system'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { View } from '@soroush.tech/design-system/View'
-import { Grid } from '@soroush.tech/design-system/Grid'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Paper } from '@soroush.tech/design-system/Paper'
-import { Icon } from '@soroush.tech/design-system/Icon'
+import { styled } from '@gild-ui/react/styled'
+import { Flex } from '@gild-ui/react/Flex'
+import { View } from '@gild-ui/react/View'
+import { Grid } from '@gild-ui/react/Grid'
+import { Typography } from '@gild-ui/react/Typography'
+import { Paper } from '@gild-ui/react/Paper'
+import { Icon } from '@gild-ui/react/Icon'
 import { specs } from './CoreEngine.data'
 
 // 1px hairline gaps: the grid's background shows through the gaps as hairlines between the tiles

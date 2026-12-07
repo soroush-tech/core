@@ -9,7 +9,7 @@ the [soroush.tech monorepo](../../README.md).
 ## ✨ Features
 
 - **React 19** + **Vike** isomorphic SSG/SSR rendering
-- Styling with **@emotion/styled** and **styled-system** (token-driven design system)
+- Styling with **Gild UI** (`@gild-ui/react`) and **styled-system** (token-driven design system)
 - Server-state and data fetching with **TanStack Query**; forms with **TanStack Form**
 - Schema-validated APIs with **zod**
 - End-to-end testing via **Playwright**, unit/component testing with **Vitest**

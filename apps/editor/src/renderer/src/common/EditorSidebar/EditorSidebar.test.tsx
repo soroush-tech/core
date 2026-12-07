@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { ThemeProvider } from '@soroush.tech/design-system/theme'
+import { ThemeProvider } from '@gild-ui/react/ThemeProvider'
 import { editorTheme } from '../../theme/editorTheme'
 import { NEW_GIST_PREFIX, type GistOrigin } from '../../../../shared/ipc'
 import { EditorSidebar } from './EditorSidebar'

@@ -2,7 +2,7 @@ import { useForm, revalidateLogic } from '@tanstack/react-form'
 import { z } from 'zod'
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import { TextInput } from '@soroush.tech/design-system/TextInput'
+import { TextInput } from '@gild-ui/react/TextInput'
 import { renderWithTheme } from 'src/test/utils/wrapper'
 import { Field } from './Field'
 

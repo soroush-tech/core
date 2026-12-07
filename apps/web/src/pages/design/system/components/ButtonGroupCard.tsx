@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Button } from '@soroush.tech/design-system/Button'
-import { ButtonGroup, type ButtonGroupProps } from '@soroush.tech/design-system/ButtonGroup'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Flex } from '@soroush.tech/design-system/Flex'
+import { Button } from '@gild-ui/react/Button'
+import { ButtonGroup, type ButtonGroupProps } from '@gild-ui/react/ButtonGroup'
+import { Card } from '@gild-ui/react/Card'
+import { Flex } from '@gild-ui/react/Flex'
 import {
   ToggleButton,
   ToggleButtonGroup,
   type ToggleButtonValue,
-} from '@soroush.tech/design-system/ToggleButton'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { View } from '@soroush.tech/design-system/View'
+} from '@gild-ui/react/ToggleButton'
+import { Typography } from '@gild-ui/react/Typography'
+import { View } from '@gild-ui/react/View'
 import { CardTitle } from './CardTitle'
 
 const VARIANTS: NonNullable<ButtonGroupProps['variant']>[] = ['contained', 'outlined', 'text']

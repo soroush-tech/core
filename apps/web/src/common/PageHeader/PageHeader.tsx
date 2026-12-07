@@ -1,8 +1,8 @@
-import { styled } from '@soroush.tech/design-system'
+import { styled } from '@gild-ui/react/styled'
 import type { ReactNode } from 'react'
-import { View } from '@soroush.tech/design-system/View'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Paper, type PaperProps } from '@soroush.tech/design-system/Paper'
+import { View } from '@gild-ui/react/View'
+import { Typography } from '@gild-ui/react/Typography'
+import { Paper, type PaperProps } from '@gild-ui/react/Paper'
 
 // background: linear-gradient has no styled-system equivalent
 const PageHeaderGradient = styled(View, { label: 'PageHeaderGradient' })`

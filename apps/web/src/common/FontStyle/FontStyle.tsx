@@ -1,8 +1,9 @@
-import { styled, type Theme } from '@soroush.tech/design-system'
-import { useTheme } from '@soroush.tech/design-system/theme'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Paper } from '@soroush.tech/design-system/Paper'
+import { styled } from '@gild-ui/react/styled'
+import { type Theme } from '@gild-ui/core/theme'
+import { useTheme } from '@gild-ui/react/useTheme'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import { Paper } from '@gild-ui/react/Paper'
 
 export interface FontStyleProps {
   variant?: keyof Theme['fonts']

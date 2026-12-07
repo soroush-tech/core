@@ -1,13 +1,13 @@
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Avatar } from '@soroush.tech/design-system/Avatar'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Flex } from '@gild-ui/react/Flex'
+import { Avatar } from '@gild-ui/react/Avatar'
+import { Typography } from '@gild-ui/react/Typography'
 import { NavLink } from 'src/common/NavLink'
-import { View } from '@soroush.tech/design-system/View'
+import { View } from '@gild-ui/react/View'
 import { useGists } from 'src/hooks/useGists'
 import { readingTime } from 'src/utils/readingTime'
 import { authorName } from 'src/utils/authorName'
 import { formatDate, estimateWordCount } from './utils'
-import { Card } from '@soroush.tech/design-system/Card'
+import { Card } from '@gild-ui/react/Card'
 
 export function Articles() {
   const { data } = useGists()

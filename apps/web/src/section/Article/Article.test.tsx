@@ -6,7 +6,7 @@ import type { Gist } from 'src/types/github'
 const markdownMock = vi.fn(({ children }: { children: string }) => (
   <div data-testid="markdown">{children}</div>
 ))
-vi.mock('@soroush.tech/markdown', () => ({
+vi.mock('@gild-ui/react-markdown', () => ({
   Preview: (props: { children: string }) => markdownMock(props),
 }))
 

@@ -1,10 +1,10 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
-import { Checkbox } from '@soroush.tech/design-system/Checkbox'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Radio } from '@soroush.tech/design-system/Radio'
-import { Switch } from '@soroush.tech/design-system/Switch'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Card } from '@gild-ui/react/Card'
+import { Checkbox } from '@gild-ui/react/Checkbox'
+import { Flex } from '@gild-ui/react/Flex'
+import { Radio } from '@gild-ui/react/Radio'
+import { Switch } from '@gild-ui/react/Switch'
+import { Typography } from '@gild-ui/react/Typography'
 import { CardTitle } from './CardTitle'
 
 export function BinaryControlsCard() {

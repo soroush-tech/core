@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react'
-import { ThemeProvider } from '@soroush.tech/design-system/theme'
+import { ThemeProvider } from '@gild-ui/react/ThemeProvider'
 import { editorTheme } from './editorTheme'
 import { GlobalStyles } from './GlobalStyles'
 

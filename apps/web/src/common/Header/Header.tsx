@@ -1,21 +1,21 @@
 import { useState } from 'react'
 import SunIcon from 'src/assets/sun.svg?react'
 import MoonIcon from 'src/assets/moon.svg?react'
-import { styled } from '@soroush.tech/design-system'
-import { useTheme } from '@soroush.tech/design-system/theme'
-import { AppBar, type AppBarPosition } from '@soroush.tech/design-system/AppBar'
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
-import { Switch } from '@soroush.tech/design-system/Switch'
-import { Button } from '@soroush.tech/design-system/Button'
-import { Icon } from '@soroush.tech/design-system/Icon'
-import { Drawer } from '@soroush.tech/design-system/Drawer'
-import { Link } from '@soroush.tech/design-system/Link'
+import { styled } from '@gild-ui/react/styled'
+import { useTheme } from '@gild-ui/react/useTheme'
+import { AppBar, type AppBarPosition } from '@gild-ui/react/AppBar'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
+import { Switch } from '@gild-ui/react/Switch'
+import { Button } from '@gild-ui/react/Button'
+import { Icon } from '@gild-ui/react/Icon'
+import { Drawer } from '@gild-ui/react/Drawer'
+import { Link } from '@gild-ui/react/Link'
 import { Logo } from 'src/common/Logo'
 import { Navbar } from 'src/common/Navbar'
 import { useThemeMode } from 'src/theme/useThemeMode'
-import { alpha } from '@soroush.tech/design-system/utils'
+import { alpha } from '@gild-ui/core/utils'
 
 export interface HeaderProps {
   position?: AppBarPosition
@@ -113,6 +113,7 @@ export function Header({ position = 'fixed' }: Readonly<HeaderProps>) {
               variant="inside"
               color="primary"
               size="sm"
+              bg="default"
               aria-label="Toggle theme"
             />
             {isDark ? (

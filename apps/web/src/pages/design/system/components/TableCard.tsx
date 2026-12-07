@@ -1,5 +1,5 @@
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
-import { Card } from '@soroush.tech/design-system/Card'
+import { Card } from '@gild-ui/react/Card'
 import {
   Table,
   TableBody,
@@ -13,7 +13,7 @@ import {
   TableSortLabel,
   useTablePagination,
   useTableSort,
-} from '@soroush.tech/design-system/Table'
+} from '@gild-ui/react/Table'
 import { CardTitle } from './CardTitle'
 import { SERVICES } from './TableCard.data'
 

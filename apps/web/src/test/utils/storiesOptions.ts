@@ -1,4 +1,4 @@
-import type { CSSObject } from '@soroush.tech/design-system/theme'
+import type { CSSObject } from '@gild-ui/react'
 import { dark } from 'src/theme/themes'
 
 // Storybook control options for this app's stories. Token lists come from the app's own theme

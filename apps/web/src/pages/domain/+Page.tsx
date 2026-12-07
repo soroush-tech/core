@@ -1,9 +1,11 @@
-import { keyframes, styled } from '@soroush.tech/design-system'
+import { keyframes } from '@gild-ui/react/keyframes'
+import { styled } from '@gild-ui/react/styled'
+import { alpha } from '@gild-ui/react/css'
 import { Layout } from 'src/common/Layout'
-import { Grid as BentoGrid } from '@soroush.tech/design-system/Grid'
-import { View } from '@soroush.tech/design-system/View'
-import { Flex } from '@soroush.tech/design-system/Flex'
-import { Typography } from '@soroush.tech/design-system/Typography'
+import { Grid as BentoGrid } from '@gild-ui/react/Grid'
+import { View } from '@gild-ui/react/View'
+import { Flex } from '@gild-ui/react/Flex'
+import { Typography } from '@gild-ui/react/Typography'
 import { DomainCard } from 'src/common/DomainCard'
 import { domains } from './domain.data'
 
@@ -22,7 +24,7 @@ const HeroTitle = styled(Typography, { label: 'HeroTitle' })`
 
 const AccentSpan = styled('span', { label: 'AccentSpan' })`
   color: ${({ theme }) => theme.text.primary};
-  text-shadow: 0 0 10px ${({ theme }) => theme.text.primary}80;
+  text-shadow: 0 0 10px ${({ theme }) => alpha(theme.text.primary, 0.5)};
 `
 
 const PulseDot = styled(View, { label: 'PulseDot' })`
