@@ -24,8 +24,14 @@ test('design system page renders all sections', async ({ page }) => {
 
 test('data-display table sorts and paginates', async ({ page }) => {
   await page.goto('/design/system')
-  // The page is server-rendered; wait for hydration so the controls are interactive.
-  await page.waitForLoadState('networkidle')
+  // The page is server-rendered; wait for hydration so the controls are interactive. Keyed
+  // on the React root being attached to #root, not on `networkidle`: in Firefox that load
+  // state can stall for good on this page even with no request in flight.
+  await page.waitForFunction(() =>
+    Object.keys(document.getElementById('root') ?? {}).some((key) =>
+      key.startsWith('__reactContainer$')
+    )
+  )
 
   // The sortable/paginated table - anchored by its unique "Latency (ms)" sort header.
   const table = page
