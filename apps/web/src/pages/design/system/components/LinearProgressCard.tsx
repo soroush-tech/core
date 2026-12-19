@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
+import { useLoopingValue } from 'src/hooks/useLoopingValue'
 import { Card } from '@gild-ui/react/Card'
 import { Flex } from '@gild-ui/react/Flex'
 import { LinearProgress, type LinearProgressProps } from '@gild-ui/react/LinearProgress'
@@ -7,30 +7,42 @@ import { Typography } from '@gild-ui/react/Typography'
 import { View } from '@gild-ui/react/View'
 import { CardTitle } from './CardTitle'
 
-export function LinearProgressCard() {
-  const [value, setValue] = useState(0)
+type Demo = { key: string; label: string; props: LinearProgressProps }
 
-  useEffect(() => {
-    const duration = 10000
-    let start: number | null = null
-    let raf: number
+/** The demos that need no value: they loop by themselves. */
+const STATIC_DEMOS: Demo[] = [
+  { key: 'indeterminate', label: 'INDETERMINATE', props: {} },
+  { key: 'query', label: 'QUERY', props: { variant: 'query' } },
+]
 
-    const step = (timestamp: number) => {
-      start ??= timestamp
-      const elapsed = (timestamp - start) % duration
-      setValue(Math.round((elapsed / duration) * 100))
-      raf = requestAnimationFrame(step)
-    }
+/** One labelled demo row. */
+function DemoRow({ demo: { key, label, props } }: { demo: Demo }) {
+  return (
+    <View>
+      <Typography
+        variant="caption"
+        color="secondary"
+        opacity={0.5}
+        display="block"
+        mb={1}
+        fontFamily="mono"
+      >
+        {label}
+      </Typography>
+      <LinearProgress aria-label={`${key} demo`} {...props} />
+    </View>
+  )
+}
 
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
+/**
+ * The value-driven rows, on a shared 10s loop. They hold the value themselves, so each new value
+ * renders these rows again and not the card, its title or the rows that need no value.
+ */
+function ValueDemos() {
+  const value = useLoopingValue(10000)
   const valueBuffer = Math.min(value + 20, 100)
 
-  const demos: { key: string; label: string; props: LinearProgressProps }[] = [
-    { key: 'indeterminate', label: 'INDETERMINATE', props: {} },
-    { key: 'query', label: 'QUERY', props: { variant: 'query' } },
+  const demos: Demo[] = [
     {
       key: 'determinate',
       label: `DETERMINATE_${value}%`,
@@ -55,6 +67,16 @@ export function LinearProgressCard() {
   ]
 
   return (
+    <>
+      {demos.map((demo) => (
+        <DemoRow key={demo.key} demo={demo} />
+      ))}
+    </>
+  )
+}
+
+export function LinearProgressCard() {
+  return (
     <Card
       elevation={0}
       bg="paper"
@@ -70,21 +92,10 @@ export function LinearProgressCard() {
       caption="The horizontal counterpart of CircularProgress. Value-driven rows follow a shared 10s loop; spinning sends the value segment travelling along the track, wrapping past the end."
     >
       <Flex flexDirection="column" gap={4}>
-        {demos.map(({ key, label, props }) => (
-          <View key={key}>
-            <Typography
-              variant="caption"
-              color="secondary"
-              opacity={0.5}
-              display="block"
-              mb={1}
-              fontFamily="mono"
-            >
-              {label}
-            </Typography>
-            <LinearProgress aria-label={`${key} demo`} {...props} />
-          </View>
+        {STATIC_DEMOS.map((demo) => (
+          <DemoRow key={demo.key} demo={demo} />
         ))}
+        <ValueDemos />
       </Flex>
     </Card>
   )
