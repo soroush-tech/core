@@ -170,6 +170,7 @@ describe('buildHead', () => {
       expect(head).toContain("default-src 'self'")
       expect(head).toContain("style-src 'self' 'unsafe-inline'")
       expect(head).toContain("img-src 'self' https://*.githubusercontent.com data:")
+      expect(head).toContain("font-src 'self' data:")
       expect(head).toContain("connect-src 'self' https://api.github.com https://api.soroush.tech")
       expect(head).toContain("script-src 'self' https://challenges.cloudflare.com")
       expect(head).toContain('frame-src https://challenges.cloudflare.com')

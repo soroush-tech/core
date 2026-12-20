@@ -44,6 +44,8 @@ const csp = (scriptHashes: readonly string[]) =>
     ["script-src 'self' https://challenges.cloudflare.com", ...scriptHashes].join(' '),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' https://*.githubusercontent.com data:",
+    // The build inlines a font file smaller than its asset limit as a data: URL.
+    "font-src 'self' data:",
     "connect-src 'self' https://api.github.com https://api.soroush.tech",
     'frame-src https://challenges.cloudflare.com',
     "object-src 'none'",
