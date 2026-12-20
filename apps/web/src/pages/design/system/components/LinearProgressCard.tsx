@@ -16,7 +16,7 @@ const STATIC_DEMOS: Demo[] = [
 ]
 
 /** One labelled demo row. */
-function DemoRow({ demo: { key, label, props } }: { demo: Demo }) {
+function DemoRow({ demo: { key, label, props } }: Readonly<{ demo: Demo }>) {
   return (
     <View>
       <Typography

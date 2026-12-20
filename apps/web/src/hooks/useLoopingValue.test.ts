@@ -41,6 +41,13 @@ describe('useLoopingValue', () => {
     expect(result.current).toBe(25)
   })
 
+  it('asks for the next frame after each step', () => {
+    renderHook(() => useLoopingValue(10000))
+    const before = rafCallbacks.length
+    tick(0)
+    expect(rafCallbacks).toHaveLength(before + 1)
+  })
+
   it('cancels its frame when it unmounts', () => {
     const { unmount } = renderHook(() => useLoopingValue(10000))
     unmount()
