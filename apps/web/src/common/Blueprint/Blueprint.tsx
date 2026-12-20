@@ -1,5 +1,5 @@
 import { type ElementType } from 'react'
-import { keyframes } from '@gild-ui/react/keyframes'
+import { animation, keyframes } from '@gild-ui/react/motion'
 import { styled } from '@gild-ui/react/styled'
 import { Flex, type FlexProps } from '@gild-ui/react/Flex'
 import { alpha } from '@gild-ui/react/css'
@@ -15,9 +15,11 @@ export interface BlueprintProps extends FlexProps {
   as?: ElementType
 }
 
+// Moves a full-height layer, so the sweep is composited: animating `top` re-laid out the page
+// on every frame. translateY(100%) is the layer's own height - the container's.
 const scanlineAnim = keyframes`
-  0%   { top: 0; }
-  100% { top: 100%; }
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(100%); }
 `
 
 const BlueprintRoot = styled(Flex, { label: 'Blueprint' })<{ variant?: 'line' | 'dot' }>`
@@ -48,15 +50,29 @@ const Spotlight = styled('div', { label: 'Spotlight' })`
   );
 `
 
-const ScanlineLine = styled('span', { label: 'ScanlineLine' })`
+// Clips the moving layer to the container, so it never adds scroll height.
+const ScanlineClip = styled('span', { label: 'ScanlineClip' })`
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  background-color: ${({ theme }) => alpha(theme.border.primary, 0.08)};
-  animation: ${scanlineAnim} 8s linear infinite;
+`
+
+// The full-height layer that sweeps down, with the 2px line drawn at its top edge. A visitor who
+// asked for less motion gets the animation's end state: the line just past the clip, out of sight.
+const ScanlineSweep = styled('span', { label: 'ScanlineSweep' })`
+  position: absolute;
+  inset: 0;
+  ${animation({ keyframes: scanlineAnim, duration: 8000, iterations: 'infinite' })}
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: ${({ theme }) => alpha(theme.border.primary, 0.08)};
+  }
 `
 
 const Content = styled(Flex)`
@@ -78,7 +94,11 @@ export function Blueprint({
   return (
     <BlueprintRoot height={height} overflow={overflow} variant={variant} {...rest}>
       {spotlight && <Spotlight ref={spotlightRef} aria-hidden />}
-      {scanline && <ScanlineLine />}
+      {scanline && (
+        <ScanlineClip aria-hidden>
+          <ScanlineSweep />
+        </ScanlineClip>
+      )}
       <Content>{children}</Content>
     </BlueprintRoot>
   )

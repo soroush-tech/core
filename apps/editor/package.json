@@ -25,9 +25,9 @@
   "devDependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
-    "@gild-ui/core": "0.1.0",
-    "@gild-ui/react": "0.1.0",
-    "@gild-ui/react-markdown": "0.1.0",
+    "@gild-ui/core": "0.3.0",
+    "@gild-ui/react": "0.3.0",
+    "@gild-ui/react-markdown": "0.3.0",
     "@playwright/test": "^1.64.1",
     "@soroush.tech/eslint-config": "workspace:*",
     "@soroush.tech/playwright-coverage": "workspace:*",

@@ -87,6 +87,29 @@ describe('Blueprint', () => {
       expect(container.querySelector('span')).toBeInTheDocument()
     })
 
+    it('sweeps a full-height layer inside a clipping layer, so it never adds scroll height', () => {
+      const { container } = renderWithTheme(<Blueprint scanline spotlight={false} />)
+      const clip = container.querySelector('span')
+      expect(clip).toHaveStyle({ position: 'absolute', overflow: 'hidden' })
+      expect(clip).toHaveAttribute('aria-hidden', 'true')
+      expect(clip?.firstElementChild).toHaveStyle({ position: 'absolute' })
+    })
+
+    it('loops the sweep for 8s and lands it at its end for a visitor who asked for less motion', () => {
+      // jsdom does not compute the animation longhands, so this reads the rules written for the layer.
+      const { container } = renderWithTheme(<Blueprint scanline spotlight={false} />)
+      const sweep = container.querySelector('span')?.firstElementChild?.className
+      const css = Array.from(document.querySelectorAll('style'), (style) => style.textContent).join(
+        ''
+      )
+      expect(css).toContain(`.${sweep}{position:absolute;inset:0;animation-name:`)
+      expect(css).toContain('animation-duration:8000ms;animation-timing-function:linear;')
+      expect(css).toContain('animation-iteration-count:infinite;')
+      expect(css).toContain(
+        `@media (prefers-reduced-motion: reduce){.${sweep}{animation-duration:0s;animation-delay:0s;animation-iteration-count:1;animation-fill-mode:both;`
+      )
+    })
+
     it('does not render scanline overlay by default', () => {
       const { container } = renderWithTheme(<Blueprint />)
       expect(container.querySelector('span')).not.toBeInTheDocument()
