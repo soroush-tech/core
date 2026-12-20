@@ -22,11 +22,11 @@ export function RadiusTokensCard() {
       variant="bracketBox"
       bg="paper"
       p={5}
-      width={['100%', '560px']}
+      flex={[null, null, '1 1 560px']}
       title="RADIUS_TOKENS"
       titleProps={{ mb: 4 }}
     >
-      <Flex flexDirection="row" gap={4}>
+      <Flex flexDirection="row" flexWrap="wrap" gap={4}>
         <Flex flexDirection="column" gap={4}>
           {RADII_SIZE.map(({ borderRadius, name, sub }) => (
             <Flex key={name} flexDirection="row" alignItems="center" gap={3}>
@@ -50,7 +50,7 @@ export function RadiusTokensCard() {
               </View>
             </Flex>
           ))}
-        </Flex>{' '}
+        </Flex>
         <Flex flexDirection="column" gap={4}>
           {RADII.map(({ borderRadius, name, sub }) => (
             <Flex key={name} flexDirection="row" alignItems="center" gap={3}>

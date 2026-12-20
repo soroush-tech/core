@@ -53,7 +53,7 @@ Own-org used to sit with `actions/*` on a tag. It does not any more: what SHA-pi
 ## Coverage → Codecov
 
 - Each workspace emits `coverage/lcov.info` and uploads under its **own flag** (`codecov/codecov-action`, SHA-pinned); register each area as a `.codecov.yml` component. Vitest configs set `reporter: ['text', 'lcov']`; 100% is enforced in `vitest.config` (`thresholds: { 100: true }`), Codecov is reporting only.
-- The **`web` flag is the single merged `test:coverage` pass** - that's the patch gate. The per-tier `unit`/`browser`/`storybook` flags run `all: true` and stay **informational** (don't gate on them - phantom-uncovered lines). `e2e` is the chromium-only page-coverage flag.
+- The **`web` flag is the single merged `test:coverage` pass** - that's the patch gate. The per-tier `unit`/`browser`/`storybook` flags stay **informational** (don't gate on them); `browser` and `storybook` list only the files they load (`COVERAGE_LOADED_ONLY`), so a file they never run doesn't show as uncovered in the PR comment. `e2e` is the chromium-only page-coverage flag.
 - A matrix row's flag is the **unscoped package name**, not its directory: two members are called `bench`, and their flags are `bench` (the package) and `bench-api` (the worker). The editor splits the same way as the web app: `editor` for the unit tier, `editor-e2e` for the Electron run.
 
 ## The `environment: CI` approval gate

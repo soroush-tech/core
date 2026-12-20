@@ -78,9 +78,8 @@ jobs:
 
       # Merged V8 pass over unit + browser + storybook, uploaded as the `web` flag that
       # `.codecov.yml` gates patch on. A single pass reports each file once with real execution
-      # data - no phantom-uncovered lines from the per-tier `all: true` reports - so `web` is the
-      # authoritative report and the per-tier flags below stay informational. Uploaded FIRST so
-      # the Codecov PR comment renders from this report.
+      # data, so `web` is the authoritative report and the per-tier flags below stay
+      # informational. Uploaded FIRST so the Codecov PR comment renders from this report.
       #
       # `test:coverage:web` is this app alone. The root `test:coverage` is recursive, so it
       # ran every other workspace here too - each already covered by its own job, and the

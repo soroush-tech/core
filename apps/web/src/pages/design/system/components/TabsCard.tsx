@@ -17,7 +17,7 @@ export function TabsCard() {
       caption="A tablist moved by the arrow keys. In a TabContext, each tab of the TabList controls the TabPanel that shares its value."
     >
       <TabContext defaultValue={TABS[0].value}>
-        <TabList aria-label="Package views">
+        <TabList aria-label="Package views" overflowBehavior="scroll">
           {TABS.map(({ value, label }) => (
             <Tab key={value} value={value} label={label} />
           ))}

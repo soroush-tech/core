@@ -28,7 +28,7 @@ export function FontStyle({ variant = 'body', text = 'Aa' }: Readonly<FontStyleP
 
   return (
     <Paper p={5} bg="primary" borderRadius="md" flex="1" display="flex" flexDirection="column">
-      <Flex flexDirection="row" justifyContent="space-between" mb={4}>
+      <Flex flexDirection="row" justifyContent="space-between" gap={2} mb={4}>
         <Typography variant="caption" color="secondary" fontFamily="mono">
           {variant.toUpperCase()}
         </Typography>

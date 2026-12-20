@@ -35,7 +35,7 @@ export function TypographyCard() {
             ['overline', 'overline'],
           ] as const
         ).map(([variant, label]) => (
-          <Flex key={variant} flexDirection="row" alignItems="baseline" gap={3}>
+          <Flex key={variant} flexDirection="row" flexWrap="wrap" alignItems="baseline" gap={3}>
             <Typography
               variant="caption"
               color="secondary"

@@ -24,13 +24,13 @@ Three-column `AppBar` using `flexDirection="row"` + `justifyContent="space-betwe
 
 ## Styling
 
-| Property      | Value                                                             |
-| ------------- | ----------------------------------------------------------------- |
-| Position      | `fixed`, `top: 0`, `left: 0`, `zIndex: 50`                        |
-| Height        | `64px`                                                            |
-| Background    | `theme.background.primary` + `"CC"` suffix (≈ 80 % opacity)       |
-| Backdrop blur | `blur(12px)` via `backdropFilter` + `-webkit-` prefix             |
-| Border-bottom | `1px solid theme.border.primary` + `"33"` suffix (≈ 20 % opacity) |
+| Property      | Value                                                       |
+| ------------- | ----------------------------------------------------------- |
+| Position      | `fixed`, `top: 0`, `left: 0`, `zIndex: 50`                  |
+| Height        | `64px`                                                      |
+| Background    | `theme.background.primary` + `"CC"` suffix (≈ 80 % opacity) |
+| Backdrop blur | `blur(12px)` via `backdropFilter` + `-webkit-` prefix       |
+| Border-bottom | `1px solid alpha(theme.border.primary, 0.2)` (20 % opacity) |
 
 The frosted-glass effect requires the page content to scroll beneath the header - do not add an opaque background or remove the `backdropFilter`.
 
@@ -38,12 +38,12 @@ The frosted-glass effect requires the page content to scroll beneath the header 
 
 ## Theme toggle
 
-The `Switch` is bound to `useThemeMode()` from `src/hooks/useThemeMode`:
+The `Switch` is bound to `useThemeMode()` from `src/theme/useThemeMode`:
 
 - `checked={isDark}` - switch is on when dark mode is active (default)
-- `onChange={toggleTheme}` - clicking the switch calls `toggleTheme`, which flips the global theme
+- `onChange={toggleTheme}` - clicking the switch calls `toggleTheme`, which switches the site's theme
 
-The theme state lives in `ThemeModeProvider` (above `ThemeProvider` in the tree). Toggling re-renders `ThemeProvider` with either `dark` or `light` from `src/theme/themes`.
+`ThemeModeProvider` puts both themes on the page, each as CSS variables under `<html data-theme="...">`. Toggling changes that attribute and stores the choice in the browser; the theme script in the page's head applies a stored choice before the first paint. The header's colors come from those CSS variables, and both icons are rendered: CSS shows the moon in dark mode and the sun in light mode, so the header is right before hydration.
 
 ---
 
@@ -61,4 +61,4 @@ The theme state lives in `ThemeModeProvider` (above `ThemeProvider` in the tree)
 | `@gild-ui/react/Switch`                      | Theme toggle control          |
 | `@gild-ui/react/Flex`, `@gild-ui/react/View` | Layout                        |
 | `src/common/NavLink`                         | Active-aware navigation links |
-| `src/hooks/useThemeMode`                     | Theme state + toggle function |
+| `src/theme/useThemeMode`                     | Theme state + toggle function |
