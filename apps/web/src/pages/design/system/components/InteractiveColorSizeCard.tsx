@@ -44,7 +44,7 @@ export function InteractiveColorSizeCard() {
 
       <Flex flexDirection="column" gap={3} mb={6}>
         {COLORS.map((color) => (
-          <Flex key={color} flexDirection="row" alignItems="center" gap={4}>
+          <Flex key={color} flexDirection="row" flexWrap="wrap" alignItems="center" gap={4}>
             <Typography
               variant="caption"
               color="secondary"
@@ -80,7 +80,7 @@ export function InteractiveColorSizeCard() {
 
       <Flex flexDirection="column" gap={3}>
         {SIZES.map((size) => (
-          <Flex key={size} flexDirection="row" alignItems="center" gap={4}>
+          <Flex key={size} flexDirection="row" flexWrap="wrap" alignItems="center" gap={4}>
             <Typography
               variant="caption"
               color="secondary"

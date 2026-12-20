@@ -17,7 +17,7 @@ export function FlexCard() {
       caption="View is the base layout primitive - a div with all styled-system props. Flex extends it with display:flex and column direction by default."
     >
       <Flex flexDirection="column" gap={3}>
-        <Flex flexDirection="row" gap={2}>
+        <Flex flexDirection="row" flexWrap="wrap" gap={2}>
           {[1, 2, 3].map((n) => (
             <Flex
               key={n}

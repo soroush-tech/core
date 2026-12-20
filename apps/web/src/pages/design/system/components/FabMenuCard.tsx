@@ -26,23 +26,26 @@ export function FabMenuCard() {
       title={
         <CardTitle title="FAB_MENU" docsHref={`${DESIGN_SYSTEM_DOCS_URL}/components/fab-menu/`} />
       }
-      caption="A floating action button that opens a stack of actions. The menu has no built-in position, so here it sits in the card's flow and opens as a row beside the trigger."
+      caption="A floating action button that opens a stack of actions. The menu has no built-in position, so here it sits in the card's flow and opens as a column below the trigger."
     >
-      <Flex flexDirection="column" gap={4} alignItems="flex-start">
-        <FabMenu aria-label="Create" direction="right">
-          {ACTIONS.map(({ label, icon }) => (
-            <FabMenuItem
-              key={label}
-              icon={<Icon name={icon} color="inherit" size="sm" />}
-              onClick={() => setLastAction(label)}
-            >
-              {label}
-            </FabMenuItem>
-          ))}
-        </FabMenu>
-        <Typography variant="caption" color="secondary" fontFamily="mono" letterSpacing="wide">
-          LAST_ACTION: {lastAction}
-        </Typography>
+      {/* Tall enough for the open column of actions, so it stays inside the card. */}
+      <Flex minHeight="12rem">
+        <Flex flexDirection="row" alignItems="center" gap={4}>
+          <FabMenu aria-label="Create" direction="down" align="start">
+            {ACTIONS.map(({ label, icon }) => (
+              <FabMenuItem
+                key={label}
+                icon={<Icon name={icon} color="inherit" size="sm" />}
+                onClick={() => setLastAction(label)}
+              >
+                {label}
+              </FabMenuItem>
+            ))}
+          </FabMenu>
+          <Typography variant="caption" color="secondary" fontFamily="mono" letterSpacing="wide">
+            LAST_ACTION: {lastAction}
+          </Typography>
+        </Flex>
       </Flex>
     </Card>
   )

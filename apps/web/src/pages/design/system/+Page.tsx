@@ -13,6 +13,7 @@ import { BinaryControlsCard } from './components/BinaryControlsCard'
 import { BreadcrumbsCard } from './components/BreadcrumbsCard'
 import { ButtonCard } from './components/ButtonCard'
 import { ButtonGroupCard } from './components/ButtonGroupCard'
+import { CardRow } from './components/CardRow'
 import { ChipCard } from './components/ChipCard'
 import { CircularProgressCard } from './components/CircularProgressCard'
 import { CollapseCard } from './components/CollapseCard'
@@ -87,152 +88,152 @@ export default function SystemDesignPage() {
         <View as="section" mb={8} id="layout-surfaces">
           <Headline title="01 . Layout &amp; Surfaces" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <PrimitiveContainerCard />
             <RadiusTokensCard />
             <PaperCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <FlexCard />
             <GridCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <AppBarCard />
             <ScrollAreaCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <DrawerCard />
             <SidebarCard />
-          </Flex>
+          </CardRow>
         </View>
 
         {/* ── 02 . Content & Data Display ──────────────────────────────── */}
         <View as="section" mb={8} id="content-data-display">
           <Headline title="02 . Content &amp; Data Display" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <TypographyCard />
-            <Flex flexDirection={'column'} gap={4}>
+            <Flex flexDirection="column" gap={4} flex="0 1 auto" minWidth={0}>
               <ColorCard />
               <FontCard />
             </Flex>
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <TypographyColorCard />
             <LinkCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <AvatarCard />
             <ImageCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <TableCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <AccordionCard />
-          </Flex>
+          </CardRow>
         </View>
 
         {/* ── 03 . Inputs & Forms ──────────────────────────────────────── */}
         <View as="section" mb={8} id="inputs-forms">
           <Headline title="03 . Inputs &amp; Forms" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <ButtonCard />
             <TextInputCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <ButtonGroupCard />
             <BinaryControlsCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <SelectCard />
             <PaginationCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <FormCard />
             <InteractiveColorSizeCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <ToggleButtonCard />
             <FabCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <NumberInputCard />
             <RangeInputCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <RatingCard />
             <AutocompleteCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <TransferListCard />
-          </Flex>
+          </CardRow>
         </View>
 
         {/* ── 04 . Navigation & Menus ──────────────────────────────────── */}
         <View as="section" mb={8} id="navigation-menus">
           <Headline title="04 . Navigation &amp; Menus" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <BreadcrumbsCard />
             <TabsCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <MenuCard />
             <NavTreeCard />
-          </Flex>
+          </CardRow>
         </View>
 
         {/* ── 05 . Feedback ────────────────────────────────────────────── */}
         <View as="section" mb={8} id="feedback">
           <Headline title="05 . Feedback" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <CircularProgressCard />
             <LinearProgressCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <SkeletonCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <AlertCard />
             <SnackbarCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <BadgeCard />
             <ChipCard />
             <FabMenuCard />
-          </Flex>
+          </CardRow>
         </View>
 
         {/* ── 06 . Animation ───────────────────────────────────────────── */}
         <View as="section" mb={8} id="animation">
           <Headline title="06 . Animation" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <CollapseCard />
             <FadeCard />
             <GrowCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          </CardRow>
+          <CardRow>
             <SlideCard />
             <ZoomCard />
-          </Flex>
+          </CardRow>
         </View>
 
         {/* ── 07 . Overlay & Behavior ──────────────────────────────────── */}
         <View as="section" mb={8} id="overlay-behavior">
           <Headline title="07 . Overlay &amp; Behavior" />
 
-          <Flex flexDirection={['column', 'row']} gap={4} mb={4}>
+          <CardRow>
             <ModalCard />
             <PopoverCard />
-          </Flex>
-          <Flex flexDirection={['column', 'row']} gap={4}>
+          </CardRow>
+          <CardRow mb={0}>
             <TooltipCard />
             <PressableCard />
-          </Flex>
+          </CardRow>
         </View>
       </View>
     </Layout>

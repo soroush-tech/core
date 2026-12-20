@@ -11,8 +11,15 @@ const CONTAINERS = [
 
 export function PrimitiveContainerCard() {
   return (
-    <Card variant="bracketBox" bg="paper" p={5}>
-      <Flex flexDirection="row" justifyContent="space-between" alignItems="flex-start" mb={5}>
+    <Card variant="bracketBox" bg="paper" p={5} flex={[null, null, '1 1 280px']}>
+      <Flex
+        flexDirection="row"
+        flexWrap="wrap"
+        justifyContent="space-between"
+        alignItems="flex-start"
+        gap={2}
+        mb={5}
+      >
         <View>
           <Typography variant="caption" color="primary" display="block" mb={1} fontFamily="mono">
             PRIMITIVE_CONTAINER
@@ -26,7 +33,7 @@ export function PrimitiveContainerCard() {
         </Typography>
       </Flex>
 
-      <Flex flexDirection="row" gap={4}>
+      <Flex flexDirection="row" flexWrap="wrap" gap={4}>
         {CONTAINERS.map(({ aspectRatio, label, token }) => (
           <Flex key={aspectRatio} flex="1">
             <Paper
@@ -42,7 +49,7 @@ export function PrimitiveContainerCard() {
                 {label}
               </Typography>
             </Paper>
-            <Flex flexDirection="row" justifyContent="space-between">
+            <Flex flexDirection="row" flexWrap="wrap" justifyContent="space-between" gap={1}>
               <Typography variant="caption" color="secondary" fontFamily="mono">
                 {token}
               </Typography>

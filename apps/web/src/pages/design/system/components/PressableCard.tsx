@@ -23,7 +23,7 @@ export function PressableCard() {
       }
       caption="An unstyled clickable surface: button semantics - Enter/Space, focus ring, disabled - with none of a button's looks. Feedback is press-only: a tint or a dim."
     >
-      <Flex flexDirection={['column', 'row']} gap={3}>
+      <Flex flexDirection="row" flexWrap="wrap" gap={3}>
         <Pressable feedback="highlight" p={3} borderRadius="md" onClick={press}>
           <Flex flexDirection="row" alignItems="center" gap={2}>
             <Icon name="terminal" color="primary" size={16} />

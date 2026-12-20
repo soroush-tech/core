@@ -13,7 +13,7 @@ export function PaperCard() {
       variant="bracketBox"
       bg="paper"
       p={5}
-      width={['100%', '400px']}
+      flex={[null, null, '1 1 400px']}
       title={<CardTitle title="PAPER" docsHref={`${DESIGN_SYSTEM_DOCS_URL}/components/paper/`} />}
       caption="Paper is an Surface components and shadow styles emulate physical surfaces and depth."
     >
