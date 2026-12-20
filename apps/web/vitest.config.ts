@@ -54,7 +54,11 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
-      include: ['src/**/*.{ts,tsx}'],
+      // Every source file is listed, so a file no test loads still shows as uncovered. The
+      // browser and storybook tiers (COVERAGE_LOADED_ONLY, test:coverage:browser|storybook) load
+      // only a few files and list just those: otherwise each would report every other file at
+      // 0 hits, and Codecov's merged PR comment reads those as uncovered lines.
+      include: process.env.COVERAGE_LOADED_ONLY === 'true' ? undefined : ['src/**/*.{ts,tsx}'],
       exclude: [
         '**/*.d.ts',
         '**/*.config.{ts,js}',

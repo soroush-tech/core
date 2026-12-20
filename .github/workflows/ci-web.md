@@ -23,8 +23,9 @@ the `web` job declares `environment: CI` itself.
 ubuntu only. Builds with `SKIP_PRERENDER` for Codecov's bundle analysis, then runs the **merged**
 `test:coverage:web` pass - unit + browser + storybook in one V8 pass - uploaded first as the
 authoritative `web` flag that `.codecov.yml` gates patch on. The three per-tier runs follow for
-their informational `unit` / `browser` / `storybook` flags; each uses `all: true`, so gating on them
-directly would surface phantom-uncovered lines.
+their informational `unit` / `browser` / `storybook` flags. `browser` and `storybook` list only the
+files they load (`COVERAGE_LOADED_ONLY`): each runs a handful of files, and listing the whole tree
+reported every other file at 0 hits, which the PR comment's cross-flag union showed as uncovered.
 
 ## Job: `e2e`
 

@@ -4,17 +4,17 @@ comment:
   require_changes: false # Always show comment, even if no coverage change
 
 # Gate PATCH coverage on the merged `web` flag (a single V8 pass over unit + browser +
-# storybook), not the per-tier `unit`/`browser`/`storybook` flags. Those each run
-# `all: true` over the whole tree, so a tier that never executes a file reports its lines
-# at 0, and Codecov's cross-flag union leaves simple components' lines red even though
-# another tier covers them. `web` reports each file once with real execution data; the
-# per-tier flags stay uploaded for visibility but don't gate.
+# storybook), not the per-tier `unit`/`browser`/`storybook` flags. `web` reports each file
+# once with real execution data; the per-tier flags stay uploaded for visibility but don't
+# gate. The browser and storybook tiers list only the files they load (COVERAGE_LOADED_ONLY):
+# listing the whole tree had them report every file they never run at 0 hits, which the
+# cross-flag union of the PR comment showed as uncovered lines.
 #
 # patch only scores changed lines, so a PR that touches only one area contributes no patch
 # lines for the other flags (and carryforward covers any flag that didn't upload) - listing
 # every real flag keeps each area's patch gated without penalising untouched ones. project
-# is intentionally left at its default (target: auto): the phantom lines cancel out between
-# base and head there, and component_management already owns per-component project statuses.
+# is intentionally left at its default (target: auto); component_management already owns
+# per-component project statuses.
 coverage:
   status:
     patch:
