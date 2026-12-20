@@ -47,6 +47,11 @@ describe('+onRenderHtml', () => {
     expect(result.__html).toMatch(/<style data-umber="soroush"><\/style>\s*<\/head>/)
   })
 
+  it('puts the theme script in the head, before the styles', async () => {
+    const result = (await onRenderHtml({} as never)) as unknown as { __html: string }
+    expect(result.__html).toMatch(/<script>[^<]+<\/script>\s*<style data-umber="soroush">/)
+  })
+
   it('returns a defined result from escapeInject', async () => {
     const result = await onRenderHtml({} as never)
     expect(result).toBeDefined()
