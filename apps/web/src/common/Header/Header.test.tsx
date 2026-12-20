@@ -87,10 +87,16 @@ describe('Header', () => {
       expect(screen.getByText('MODE')).toBeInTheDocument()
     })
 
-    it('renders the sun icon when isDark is false', () => {
+    it('leaves the switch unchecked when isDark is false', () => {
       mockUseThemeMode.mockReturnValue({ isDark: false, toggleTheme: mockToggleTheme })
       renderWithTheme(<Header />)
       expect(screen.getByRole('switch', { name: 'Toggle theme' })).not.toBeChecked()
+    })
+
+    it('renders both mode icons, so CSS can show the one for the theme on <html>', () => {
+      const { container } = renderWithTheme(<Header />)
+      expect(container.querySelector('[class*="MoonSlot"] svg')).toBeInTheDocument()
+      expect(container.querySelector('[class*="SunSlot"] svg')).toBeInTheDocument()
     })
   })
 

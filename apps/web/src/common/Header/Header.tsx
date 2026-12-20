@@ -2,7 +2,6 @@ import { useState } from 'react'
 import SunIcon from 'src/assets/sun.svg?react'
 import MoonIcon from 'src/assets/moon.svg?react'
 import { styled } from '@gild-ui/react/styled'
-import { useTheme } from '@gild-ui/react/useTheme'
 import { AppBar, type AppBarPosition } from '@gild-ui/react/AppBar'
 import { View } from '@gild-ui/react/View'
 import { Flex } from '@gild-ui/react/Flex'
@@ -14,8 +13,8 @@ import { Drawer } from '@gild-ui/react/Drawer'
 import { Link } from '@gild-ui/react/Link'
 import { Logo } from 'src/common/Logo'
 import { Navbar } from 'src/common/Navbar'
+import { alpha, whenScheme } from '@gild-ui/react/css'
 import { useThemeMode } from 'src/theme/useThemeMode'
-import { alpha } from '@gild-ui/core/utils'
 
 export interface HeaderProps {
   position?: AppBarPosition
@@ -45,13 +44,32 @@ const MobileMenuButton = styled(View, { label: 'MobileMenuButton' })`
   }
 `
 
+// The bar's hairline, from the theme's CSS variables so it follows <html data-theme> from the
+// first paint.
+const HeaderBar = styled(AppBar, { label: 'HeaderBar' })(({ theme }) => ({
+  borderBottom: `1px solid ${alpha(theme.border.primary, 0.2)}`,
+}))
+
+// Both mode icons are rendered and CSS shows the one for the theme on <html>, so a stored light
+// choice shows the sun from the first paint, before the page hydrates.
+const MoonSlot = styled('span', { label: 'MoonSlot' })(({ theme }) => ({
+  display: 'inline-flex',
+  color: theme.text.primary,
+  [whenScheme('light')]: { display: 'none' },
+}))
+
+const SunSlot = styled('span', { label: 'SunSlot' })(({ theme }) => ({
+  display: 'inline-flex',
+  color: theme.text.primary,
+  [whenScheme('dark')]: { display: 'none' },
+}))
+
 export function Header({ position = 'fixed' }: Readonly<HeaderProps>) {
-  const theme = useTheme()
   const { isDark, toggleTheme } = useThemeMode()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <AppBar
+    <HeaderBar
       elevation={0}
       position={position}
       top={0}
@@ -60,7 +78,6 @@ export function Header({ position = 'fixed' }: Readonly<HeaderProps>) {
       px={0}
       color="appBar"
       blur
-      borderBottom={`1px solid ${alpha(theme.border.primary, 0.2)}`}
     >
       {/* The bar spans the viewport; its content sits on the page frame */}
       <Flex
@@ -116,11 +133,12 @@ export function Header({ position = 'fixed' }: Readonly<HeaderProps>) {
               bg="default"
               aria-label="Toggle theme"
             />
-            {isDark ? (
-              <MoonIcon width={14} height={14} color={theme.text.primary} />
-            ) : (
-              <SunIcon width={14} height={14} color={theme.text.primary} />
-            )}
+            <MoonSlot>
+              <MoonIcon width={14} height={14} />
+            </MoonSlot>
+            <SunSlot>
+              <SunIcon width={14} height={14} />
+            </SunSlot>
           </Flex>
           <MobileMenuButton>
             <Button
@@ -159,6 +177,6 @@ export function Header({ position = 'fixed' }: Readonly<HeaderProps>) {
           />
         </Flex>
       </Drawer>
-    </AppBar>
+    </HeaderBar>
   )
 }

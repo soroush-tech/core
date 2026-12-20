@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
 import { DESIGN_SYSTEM_DOCS_URL } from 'src/pages/design/system/const'
+import { useLoopingValue } from 'src/hooks/useLoopingValue'
 import { Card } from '@gild-ui/react/Card'
 import { CircularProgress, type CircularProgressEasing } from '@gild-ui/react/CircularProgress'
 import { Flex } from '@gild-ui/react/Flex'
@@ -9,25 +9,63 @@ import { CardTitle } from './CardTitle'
 
 const EASINGS: CircularProgressEasing[] = ['linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out']
 
+/**
+ * The value-driven row, on a 10s loop. It holds the value itself, so each new value renders this
+ * row again and not the card, its title or the indeterminate row.
+ */
+function DeterminateRow() {
+  const value = useLoopingValue(10000)
+
+  return (
+    <Flex flexDirection="row" alignItems="flex-end" gap={2} flexWrap="wrap">
+      <View textAlign="center">
+        <CircularProgress
+          variant="determinate"
+          showTrack
+          value={value}
+          color="primary"
+          size="48px"
+          mb={2}
+        />
+        <Typography
+          variant="caption"
+          color="secondary"
+          opacity={0.5}
+          display="block"
+          fontFamily="mono"
+        >
+          {value}%
+        </Typography>
+      </View>
+      {EASINGS.map((easing) => (
+        <View key={easing} textAlign="center">
+          <CircularProgress
+            showTrack
+            value={value}
+            spinning
+            variant="determinate"
+            disableShrink
+            color="primary"
+            size="48px"
+            easing={easing}
+            mb={2}
+          />
+          <Typography
+            variant="caption"
+            color="secondary"
+            opacity={0.5}
+            display="block"
+            fontFamily="mono"
+          >
+            {easing}
+          </Typography>
+        </View>
+      ))}
+    </Flex>
+  )
+}
+
 export function CircularProgressCard() {
-  const [value, setValue] = useState(0)
-
-  useEffect(() => {
-    const duration = 10000
-    let start: number | null = null
-    let raf: number
-
-    const step = (timestamp: number) => {
-      start ??= timestamp
-      const elapsed = (timestamp - start) % duration
-      setValue(Math.round((elapsed / duration) * 100))
-      raf = requestAnimationFrame(step)
-    }
-
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [])
-
   return (
     <Card
       elevation={0}
@@ -73,51 +111,7 @@ export function CircularProgressCard() {
           ))}
         </Flex>
 
-        <Flex flexDirection="row" alignItems="flex-end" gap={2} flexWrap="wrap">
-          <View textAlign="center">
-            <CircularProgress
-              variant="determinate"
-              showTrack
-              value={value}
-              color="primary"
-              size="48px"
-              mb={2}
-            />
-            <Typography
-              variant="caption"
-              color="secondary"
-              opacity={0.5}
-              display="block"
-              fontFamily="mono"
-            >
-              {value}%
-            </Typography>
-          </View>
-          {EASINGS.map((easing) => (
-            <View key={easing} textAlign="center">
-              <CircularProgress
-                showTrack
-                value={value}
-                spinning
-                variant="determinate"
-                disableShrink
-                color="primary"
-                size="48px"
-                easing={easing}
-                mb={2}
-              />
-              <Typography
-                variant="caption"
-                color="secondary"
-                opacity={0.5}
-                display="block"
-                fontFamily="mono"
-              >
-                {easing}
-              </Typography>
-            </View>
-          ))}
-        </Flex>
+        <DeterminateRow />
       </Flex>
     </Card>
   )

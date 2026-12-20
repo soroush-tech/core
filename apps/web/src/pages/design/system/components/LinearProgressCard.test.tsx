@@ -1,9 +1,17 @@
-import { screen, act } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { screen } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderWithTheme } from 'src/test/utils/wrapper'
+import { useLoopingValue } from 'src/hooks/useLoopingValue'
 import { LinearProgressCard } from './LinearProgressCard'
 
+// The loop's timing is tested with the hook; here it hands the card a fixed value.
+vi.mock('src/hooks/useLoopingValue', () => ({ useLoopingValue: vi.fn(() => 0) }))
+
 describe('LinearProgressCard', () => {
+  beforeEach(() => {
+    vi.mocked(useLoopingValue).mockReturnValue(0)
+  })
+
   it('renders the card title', () => {
     renderWithTheme(<LinearProgressCard />)
     expect(screen.getByText('LINEAR_PROGRESS')).toBeInTheDocument()
@@ -19,59 +27,31 @@ describe('LinearProgressCard', () => {
     expect(screen.getAllByRole('progressbar')).toHaveLength(5)
   })
 
-  describe('value loop', () => {
-    let rafCallbacks: Array<(timestamp: number) => void>
-    let cancelMock: ReturnType<typeof vi.fn>
+  it('loops the value over 10s', () => {
+    renderWithTheme(<LinearProgressCard />)
+    expect(useLoopingValue).toHaveBeenCalledWith(10000)
+  })
 
-    beforeEach(() => {
-      rafCallbacks = []
-      cancelMock = vi.fn()
-      vi.stubGlobal('requestAnimationFrame', (cb: (timestamp: number) => void) => {
-        rafCallbacks.push(cb)
-        return rafCallbacks.length - 1
-      })
-      vi.stubGlobal('cancelAnimationFrame', cancelMock)
-    })
+  it('drives the determinate and spinning bars from the value', () => {
+    vi.mocked(useLoopingValue).mockReturnValue(50)
+    renderWithTheme(<LinearProgressCard />)
+    expect(screen.getByText('DETERMINATE_50%')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'determinate demo' })).toHaveAttribute(
+      'aria-valuenow',
+      '50'
+    )
+    expect(screen.getByRole('progressbar', { name: 'round-thick-spin demo' })).toHaveAttribute(
+      'aria-valuenow',
+      '50'
+    )
+  })
 
-    afterEach(() => {
-      vi.unstubAllGlobals()
-    })
-
-    const tick = (timestamp: number) =>
-      act(() => {
-        rafCallbacks[rafCallbacks.length - 1](timestamp)
-      })
-
-    it('drives the determinate and spinning bars from elapsed time', () => {
-      renderWithTheme(<LinearProgressCard />)
-      tick(0) // start = 0
-      tick(5000) // elapsed = 5000ms → 50%
-      expect(screen.getByText('DETERMINATE_50%')).toBeInTheDocument()
-      expect(screen.getByRole('progressbar', { name: 'determinate demo' })).toHaveAttribute(
-        'aria-valuenow',
-        '50'
-      )
-      expect(screen.getByRole('progressbar', { name: 'round-thick-spin demo' })).toHaveAttribute(
-        'aria-valuenow',
-        '50'
-      )
-    })
-
-    it.each([
-      [5000, 'BUFFER_50/70'], // buffer stays 20 ahead of the value
-      [9000, 'BUFFER_90/100'], // buffer clamps to 100 near the end
-      [10000, 'DETERMINATE_0%'], // wraps back to 0% at the 10s boundary
-    ])('reflects %ims of elapsed time in the loop', (elapsed, expected) => {
-      renderWithTheme(<LinearProgressCard />)
-      tick(0)
-      tick(elapsed)
-      expect(screen.getByText(expected)).toBeInTheDocument()
-    })
-
-    it('cancels the animation frame on unmount', () => {
-      const { unmount } = renderWithTheme(<LinearProgressCard />)
-      unmount()
-      expect(cancelMock).toHaveBeenCalled()
-    })
+  it.each([
+    [50, 'BUFFER_50/70'], // buffer stays 20 ahead of the value
+    [90, 'BUFFER_90/100'], // buffer clamps to 100 near the end
+  ])('shows the buffer for a value of %i', (value, expected) => {
+    vi.mocked(useLoopingValue).mockReturnValue(value)
+    renderWithTheme(<LinearProgressCard />)
+    expect(screen.getByText(expected)).toBeInTheDocument()
   })
 })

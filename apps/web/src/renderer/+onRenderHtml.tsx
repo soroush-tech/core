@@ -5,6 +5,7 @@ import type { OnRenderHtmlAsync } from 'vike/types'
 import { styleServer } from '@gild-ui/react/server'
 import faviconUrl from 'src/assets/soroush_logo.svg'
 import { buildHead } from './buildHead'
+import { themeScriptHash, themeScriptTag } from './themeScript'
 
 export const onRenderHtml: OnRenderHtmlAsync = async (
   pageContext
@@ -22,7 +23,8 @@ export const onRenderHtml: OnRenderHtmlAsync = async (
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="icon" type="image/svg+xml" href="${faviconUrl}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    ${buildHead(pageContext)}
+    ${buildHead(pageContext, [themeScriptHash])}
+    ${themeScriptTag}
     ${styles}
     </head>
     <body>

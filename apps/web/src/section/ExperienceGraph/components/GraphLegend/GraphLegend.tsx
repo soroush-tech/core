@@ -1,13 +1,22 @@
 import { Fragment, useMemo } from 'react'
 import { styled } from '@gild-ui/react/styled'
 import { alpha, css } from '@gild-ui/react/css'
-import { useTheme } from '@gild-ui/react/useTheme'
 import type { GraphChildProps } from 'src/common/NetworkGraph'
 import { Flex } from '@gild-ui/react/Flex'
 import { Pressable } from '@gild-ui/react/Pressable'
 import { Switch } from '@gild-ui/react/Switch'
 import { Typography } from '@gild-ui/react/Typography'
 import { View } from '@gild-ui/react/View'
+
+// Hairline rules between the legend's parts, from the theme's CSS variables so they follow
+// <html data-theme> from the first paint.
+const LegacyRow = styled(Flex, { label: 'LegacyRow' })(({ theme }) => ({
+  borderBottom: `1px solid ${alpha(theme.text.secondary, 0.15)}`,
+}))
+
+const LegendFooter = styled(View, { label: 'LegendFooter' })(({ theme }) => ({
+  borderTop: `1px solid ${alpha(theme.text.secondary, 0.15)}`,
+}))
 
 // backdrop-filter and media query require CSS - can't be expressed as props.
 const LegendPanel = styled(View)`
@@ -240,8 +249,6 @@ export function GraphLegend({
   showOptional,
   onToggleOptional,
 }: Readonly<GraphChildProps>) {
-  const theme = useTheme()
-
   // A node's children under a given area: legacy items drop while the switch is off, and
   // a shared child (e.g. React Native under React) stays only beneath the area it gates
   // to - so it shows under Mobile, not Web. Nodes with no gate (empty map) aren't filtered.
@@ -255,19 +262,18 @@ export function GraphLegend({
   return (
     <LegendPanel>
       {hasOptional && (
-        <Flex
+        <LegacyRow
           justifyContent="space-between"
           flexDirection="row"
           alignItems="center"
           mb={2}
           pb={2}
-          borderBottom={`1px solid ${theme.text.secondary}26`}
         >
           <Typography textTransform="uppercase" fontSize={0} m={0} lineHeight="none">
             Show legacy
           </Typography>
           <Switch size="sm" checked={showOptional} onChange={onToggleOptional} color="primary" />
-        </Flex>
+        </LegacyRow>
       )}
       <Typography
         as="h3"
@@ -336,7 +342,7 @@ export function GraphLegend({
         </Flex>
       </View>
 
-      <View mt={3} pt={3} borderTop={`1px solid ${theme.text.secondary}26`}>
+      <LegendFooter mt={3} pt={3}>
         <Typography variant="body1" fontSize={0} fontWeight="bold" color="primary">
           Experience Across Technologies
         </Typography>
@@ -344,7 +350,7 @@ export function GraphLegend({
           This graph visualizes Masoud's hands-on experience across technologies, highlighting the
           tools, frameworks, and platforms he has worked with throughout his career.
         </Typography>
-      </View>
+      </LegendFooter>
     </LegendPanel>
   )
 }

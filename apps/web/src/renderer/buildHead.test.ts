@@ -174,6 +174,12 @@ describe('buildHead', () => {
       expect(head).toContain("script-src 'self' https://challenges.cloudflare.com")
       expect(head).toContain('frame-src https://challenges.cloudflare.com')
     })
+
+    it('allows the given inline-script hashes in script-src', () => {
+      vi.stubEnv('DEV', false)
+      const head = buildHead(ctx(), ["'sha256-abc='"])
+      expect(head).toContain("script-src 'self' https://challenges.cloudflare.com 'sha256-abc=';")
+    })
   })
 })
 

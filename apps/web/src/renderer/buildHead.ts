@@ -37,17 +37,19 @@ const isMetaTag = (value: unknown): value is MetaTag => {
 // *.githubusercontent.com covers avatars and gist-proxied images.
 // challenges.cloudflare.com loads the Turnstile script and renders its challenge
 // in an iframe (frame-src - otherwise default-src 'self' would block it).
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' https://challenges.cloudflare.com",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://*.githubusercontent.com data:",
-  "connect-src 'self' https://api.github.com https://api.soroush.tech",
-  'frame-src https://challenges.cloudflare.com',
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join('; ')
+// `scriptHashes` allows the page's own inline scripts (the theme script) one by one, by hash.
+const csp = (scriptHashes: readonly string[]) =>
+  [
+    "default-src 'self'",
+    ["script-src 'self' https://challenges.cloudflare.com", ...scriptHashes].join(' '),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' https://*.githubusercontent.com data:",
+    "connect-src 'self' https://api.github.com https://api.soroush.tech",
+    'frame-src https://challenges.cloudflare.com',
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ')
 
 const metaAttrs = (tag: MetaTag): Record<string, string> =>
   'name' in tag
@@ -104,14 +106,15 @@ const serialize = (tag: HeadTag): string => {
 
 /**
  * Builds the per-page `<head>` HTML: the server-only CSP meta (prod) plus the managed tags from
- * `collectHeadTags`, each marked with `data-mh`. Injected by `+onRenderHtml`.
+ * `collectHeadTags`, each marked with `data-mh`. Injected by `+onRenderHtml`, which passes the
+ * hashes of the inline scripts it puts in the head so the CSP allows them.
  */
-export const buildHead = (pageContext: PageContext): string =>
+export const buildHead = (pageContext: PageContext, scriptHashes: readonly string[] = []): string =>
   [
     // Dev is skipped: Vite/React-refresh inject inline scripts that `script-src 'self'` would block.
     ...(import.meta.env.DEV
       ? []
-      : [`<meta http-equiv="Content-Security-Policy" content="${CSP}" />`]),
+      : [`<meta http-equiv="Content-Security-Policy" content="${csp(scriptHashes)}" />`]),
     ...collectHeadTags(pageContext).map(serialize),
   ].join('\n    ')
 
