@@ -14,6 +14,7 @@
     "dev": "vite",
     "setup": "node scripts/setup-env.mjs",
     "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc -b",
     "git:refresh": "git update-index -q --refresh",
     "gen:experienceGraph": "node scripts/gen-experienceGraph.ts",
     "test": "vitest",
